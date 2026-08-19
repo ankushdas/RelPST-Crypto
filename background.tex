@@ -1,0 +1,356 @@
+\vspace{-0.7em}
+\section{Background on Probabilistic Session Types}
+\label{sec:background}
+\vspace{-0.4em}
+
+Session types are derived from a Curry-Howard interpretation~\citep{cairesSessionTypes2010,Caires16mscs} of intuitionistic linear logic~\cite{Girard87tcs,girardLinearLogic1995}.
+This correspondence results in a type system for concurrent message-passing processes that are connected by \emph{bi-directional} channels that are typed using a \emph{session type}.
+The type dictates the nature and direction of communication, thereby describing a \emph{session}, which is a particular sequence of (possibly recursive) interactions.
+Formally, owing to the Curry-Howard isomorphism, a linear sequent of the form
+$A_1, A_2, \ldots A_n \vdash C$ can be viewed as the following typing judgment:
+\begin{lstlisting}
+                         $x_1 : A_1, x_2 : A_2, \ldots, x_n : A_n \vdash P :: (z : C)$
+\end{lstlisting}
+By assigning \emph{channel names} to each linear proposition, this judgment states that
+process $P$ provides a service of type $C$ along channel $z$, while using the
+services of types $A_1, \ldots, A_n$ provided along distinct channels
+$x_1, \ldots, x_n$ respectively.
+
+\begin{figure}[t]
+\vspace{-1em}
+    \centering
+    \includegraphics[width=\linewidth]{img-basic.png}
+    \caption{Provider $P$ connected to client $Q$ via channel $c$
+    of type $\m{bools}$ [left] and the corresponding communication protocol
+    of $P$ sending an infinite stream of booleans to $Q$ [right].}
+    \vspace{-0.8em}
+    \label{fig:img-basic}
+    \vspace{-0.5em}
+\end{figure}
+
+\vspace{-0.8em}
+\paragraph{Internal Choice}
+To motivate probabilistic types, we first introduce the
+\emph{internal choice} constructor ${\oplus}\{\ell : A_\ell\}_{\ell \in L}$, an
+$n$-ary labeled generalization of the linear logic connective
+$A \oplus B$.  A process that provides
+$x : {\oplus}\{\ell : A_\ell\}_{\ell \in L}$ can send any label
+$k \in L$ along $c$ and then continue by providing $x : A_k$.  We
+write the corresponding process as $(x.k \semi P)$, where $P$ is the continuation process that will provide $c : A_k$.
+Session types further mandate client actions to be exactly \emph{dual} to the provider.
+Hence, a client of $x : {\oplus}\{\ell : A_\ell\}_{\ell \in L}$ branches on receiving a label from set $L$ using the expression $\m{case}\; x\; (\ell \Rightarrow Q_\ell)_{\ell \in L}$ executing process $Q_k$ on receiving $k \in L$.
+As an example, consider Figure~\ref{fig:img-basic} that connects two processes $P$ and $Q$ via channel $c$ of type $\m{bools}$, which is recursively defined.
+The $\oplus$ constructor in the type means that the provider $P$ will either send the $\mb{true}$ or the $\mb{false}$ message to client $Q$.
+The continuation type (after the colon) indicates the new type of the channel after the communication.
+In this case, the type recurses back to $\m{bools}$ meaning that the communication will repeat, \emph{forever}:
+Provider $P$ will send an infinite stream of booleans to client $Q$.
+
+% \begin{figure}
+% \centering
+% \renewcommand{\arraystretch}{1.3}
+% \begin{tabular}{l|l|l|l}
+% \textbf{Type} & \textbf{Provider Expression} & \textbf{Provider Action} & \textbf{Continuation} \\\hline
+% ${\oplus}\{\ell : A_\ell\}_{\ell \in L}$ & $c.k \semi P$ & send label $k \in L$ on $c$ & $P$ with type $A_k$ \\
+% ${\with}\{\ell : A_\ell\}_{\ell \in L}$ & $\m{case}\; c\; (\ell \Rightarrow P_\ell)_{\ell \in L}$ & branch on received label $k \in L$ on $c$ & $P_\ell$ with type $A_\ell$\\
+% $A \tensor B$ & $\m{send}\; c\; d \semi P$ & send channel $d : A$ on $c$ & $P$ with type $B$\\
+% $A \lolli B$ & $x \leftarrow \m{recv}\; c \semi P$ & receive channel of type $A$, bind to $x$ on $c$ & $P$ with type $B$\\
+% $\one$ & $\m{close}\; c$ & send token $\m{close}$ on $c$ & \emph{none}\\
+% & $c \leftrightarrow d$ & terminate by identifying $c$ and $d$ & \emph{none}\\
+% & $x \leftarrow f \; \overline{c} \semi P$ & spawn channel $x$ and process $f$ & $P$\\
+% \end{tabular}
+% \caption{Basic Session Types.  Every provider action has a matching client action.}
+% % \vspace{-1em}
+% \label{fig:basic-types}
+% \end{figure}
+
+% Figure~\ref{fig:basic-types} summarizes the basic session types and their corresponding syntax and actions.
+% We already covered internal choice ${\oplus}\{\ell : A_\ell\}_{\ell \in L}$.
+% Its dual type is called \emph{external choice} which simply reverses the role of provider and client.
+% The provider of $c : {\with}\{\ell : A_\ell\}_{\ell \in L}$
+% branches on the received label that must be sent by the client.
+% Session types also allow \emph{higher-order communication} by sending channels over channels.
+% A provider of $c : A \tensor B$ can send a channel $d : A$ over $c$ using the expression $(\m{send}\; c\; d \semi P)$ and continue with $P$.
+% The client would then receive this channel using the expression $x \leftarrow \m{recv}\; c$ and bind it to variable $x$.
+% Its dual operator $A \lolli B$ will again reverse the role of provider and client where the provider receives a channel sent by the client.
+% Finally, type $\one$ indicates termination where the provider closes the channel using the expression $\m{close} \; c$.
+% The client, on the other hand, waits for this close message using the expression $\m{wait} \; x \semi P$ and then continues executing $P$.
+% A process can also terminate by identifying provided channel $c$ and used channel $d$ using the syntax $c \leftrightarrow d$.
+% Operationally, this ends the process and simply forwards messages from $d$ on to $c$ and vice-versa.
+
+% \paragraph{Type Definitions}
+% Session types can be naturally defined recursively using (possibly mutually recursive) type definitions of the form $X = A$ in the signature, where we require $X$ is a type name and $A$ is a \emph{contractive}~\citep{Gay05acta} type expression.
+% This means here that $A$ should not itself be a type name.
+
+
+\vspace{-0.8em}
+\paragraph{Process Definitions}
+
+To define processes, we follow the approach and syntax of the Rast language~\cite{Das20FSCD,dasVerified2020} which separates a process into two parts: \emph{declaration} and \emph{definition}.
+The declaration resembles a linear sequent and is written as
+\begin{lstlisting}
+    decl f : A$_1$ A$_2$ $\ldots$ A$_n$ $\vdash$ C
+\end{lstlisting}
+defines the type of the process, i.e., types of all channels used by the process (antecedents on the left of turnstile), and the provided type (succedent on the right of
+turnstile).
+The definition is written as
+\begin{lstlisting}
+    proc z <- f x$_1$ x$_2$ $\ldots$ x$_n$ = P
+\end{lstlisting}
+signifying the name of the offered channel (i.e., $z$) and used channels (i.e., $x_i$'s),
+and where $P$ is a process expression representing the code of the process $f$.
+Referring Figure~\ref{fig:img-basic} again, suppose process $P$ wants to send an infinite stream of alternating $\mb{true}$ and $\mb{false}$ messages on $c$. This can be written as
+\begin{lstlisting}
+decl tf : . |- bools          proc c <- tf = c.true; c.false; c <- tf
+\end{lstlisting}
+The left describes the type of the \lst{tf} process, showing that it \emph{provides}
+a channel of type $\m{bools}$.
+Since \lst{tf} does not use any channels, the left of the turnstile
+is empty (written as $\cdot$).
+On the right, we provide the definition: \lst{c <- tf} just indicates process \lst{tf}
+provides channel $c$.
+The expression $c.\mb{true}$ means sending message $\mb{true}$ on channel $c$.
+This is followed by sending $\mb{false}$ using $c.\mb{false}$.
+Finally, \lst{tf} recurses (indicated by \lst{c <- tf})
+signifying the infinite repetition of the process behavior.
+
+\vspace{-0.8em}
+\paragraph{Probabilistic Processes}
+Traditional session types can exhibit non-deterministic behavior but not probabilistic,
+where messages are exchanged with a pre-defined probability distribution.
+For instance, suppose we wish to define a process \lst{ptf} that outputs an infinite 
+stream of booleans which can be $\mb{true}$
+with probability $0.6$ and $\mb{false}$ with probability $0.4$.
+PSTs achieve this using a probabilistic term former $\eflip{p}{P_1}{P_2}$,
+operationally interpreted as flipping a coin that outputs
+heads ($\heads$) with probability $p$ and tails ($\tails$) with probability $1-p$. If the
+coin outputs heads, we execute $P_1$, otherwise
+we execute $P_2$. 
+Using this term, \lst{ptf} can be defined as:
+% \jan{Should these type declarations be in math mode?}
+\begin{lstlisting}
+  decl ptf : . |- bools
+  proc c <- ptf = flip 0.6 ( H => c.true ; c <- ptf | T => c.false ; c <- ptf )
+\end{lstlisting}
+The first line declares the \lst{ptf} process showing that it uses
+an empty context and offers service of type $\m{bools}$.
+The second line defines the process that flips with probability $0.6$,
+outputting $\mb{true}$ in the $\heads$ branch, and 
+$\mb{false}$ in the $\tails$ branch, respectively.
+Then the process recurses guaranteeing that every boolean sent by the
+\lst{ptf} process has $0.6$ probability of being $\m{true}$, and $1-0.6=0.4$ probability
+of being $\mb{false}$.
+
+% \paragraph{\textbf{Negation}}
+% Suppose we consider a negation process $\m{neg}$ defined below that takes
+% a channel $b : \m{bool}$ as input and negates it (output
+% $\mb{false}$ if input is $\mb{true}$ and vice-versa).
+% \begin{lstlisting}
+%   decl neg : (b : bool) |- (c : bool)
+%   proc c <- neg b = case b ( true => c.false ; wait b ; close c
+%                            | false => c.true ; wait b ; close c )
+% \end{lstlisting}
+% The declaration describes that the $\m{neg}$ process uses channel
+% $b : \m{bool}$ and provides $c : \m{bool}$. This is similarly denoted
+% in the definition as $c \leftarrow \m{neg} \; b$. The definition
+% branches on the label received on channel $b$: if the process
+% receives $\mb{true}$, it sends $\mb{false}$ on $c$ and vice-versa.
+% Then, in either case, the process waits for the channel $b$ to
+% close using the term $\ewait{b}$ and then closes channel $c$.
+
+\vspace{-0.8em}
+\paragraph{Probabilistic Session Types}
+Although the above process can exhibit probabilistic behavior, this
+information is not visible in their session types.
+In response, we developed probabilistic session types (PSTs)
+in prior work~\cite{Das23POPL}
+that assign probabilities to the labels in a session type.
+Generalizing the internal choice type constructor, we write
+$\pichoice{\ell^{p_\ell} : A_\ell}$ to prescribe
+that the provider sends label $\ell$ with probability $p_\ell$ and
+continues to provide type $A_\ell$.
+For instance, we can define the type
+\begin{lstlisting}
+                       $\m{pbools} \triangleq \pichoice{\mb{true}^{0.6} : \m{pbools}, \mb{false}^{0.4} : \m{pbools}}$
+\end{lstlisting}
+The type $\m{pbools}$ is a probabilistic choice type that outputs
+$\mb{true}$ with probability $0.6$ and $\mb{false}$ otherwise.
+Similar to $\m{bools}$, the type then recurses repeating this
+behavior meaning each boolean produced by the type must respect
+this probability distribution.
+With this type, we obtain the following type for the \lst{ptf} process.
+\begin{lstlisting}
+  decl ptf : . |- pbools
+\end{lstlisting}
+The main \textbf{property guaranteed} by PSTs is that  the distribution of
+the labels sent on a probabilistic channel at runtime is \emph{exactly matches}
+(assuming almost-sure termination)
+the distribution of the labels prescribed by its choice type.
+%
+
+To exhibit probabilistic behavior, a process
+can use two sources of randomness: a $\m{flip}$ (like in \lst{ptf}) or
+$\m{case}$ on labels received on another probabilistic channel according
+to a known distribution.
+%
+These sources of randomness can be \emph{combined and nested} as long as the
+resulting distributions are valid.
+For instance, we can define a process $\m{debias}$ as follows
+that uses a biased coin ($b : \m{pbools}$) and produces an unbiased
+coin ($c : \m{ubools} \triangleq \pichoice{\mb{true}^{0.5} : \m{ubools},
+\mb{false}^{0.5} : \m{ubools}}$).
+% 
+\begin{lstlisting}
+  decl debias : pbools |- ubools
+  proc c <- debias b =
+    case b ( true => flip $\frac{1}{6}$ ( H => c.false; c <- debias b 
+                            | T => c.true; c <- debias b )
+           | false => c.false; c <- debias b )
+\end{lstlisting}
+The process first branches on the biased coin $b$.
+In the first branch, it flips a biased coin with probability $\frac{1}{6}$
+and sends $\mb{false}$ on $c$ in the inner \lst{H} branch, while sending $\mb{true}$
+on $c$ in the inner \lst{T} branch.
+In the outer branch, it just sends $\mb{false}$ on $c$.
+Now, if we were to take the weighted sum of probabilities in each branch,
+we would observe that $\mb{false}$ is sent on $c$ with probability
+$0.6 \times \frac{1}{6} + 0.4 = 0.5$, while $\mb{true}$ is sent
+with probability $0.6 \times \frac{5}{6} = 0.5$.
+Thus, the boolean produced on $c$ is unbiased and the recursion ensures that
+all booleans produced on $c$ as unbiased.
+PSTs automatically type check this program, successfully validating the correctness
+of probabilities.
+
+\citet{AmanC22} proposed another extension to capture approximate probabilities by annotating choices with intervals:
+$\ichoice{\mb{true}^{[0.6, 0.7]} : \ldots, \mb{false}^{[0.3,0.4]} : \ldots}$
+The type requires that the distribution of messages lies within the specified intervals. The type system was also extended to a multi-party setting~\cite{Bogdan19EPTCS}.
+
+\vspace{-0.8em}
+\paragraph{Probabilistic Refinements}
+The probabilistic type annotations in the original work on PSTs only 
+supported \emph{constant values}.
+However, many practical protocols are actually \emph{parametric} over probabilities.
+This limitation led to massive code duplication as programmers had to
+manually write variations of the same protocol at different probabilities,
+hampering reuse and modularity.
+More importantly, the lack of parameterized probabilities precludes constructing
+processes that operate \emph{universally} for all probabilities or where probabilities
+evolve during execution (e.g., center-biased random walk).
+
+As an example, let us revisit the \lst{debias} process which converted biased booleans
+into unbiased ones.
+Technically, this debiasing technique can be applied on an arbitrary biased boolean:
+if the probability of the biased boolean to be $\mb{true}$ is $p$, then the process
+needs to flip with probability $1-\frac{1}{2p}$.
+To this end, we have integrated PSTs with 
+refinements~\cite{Xi99popl,pfenningRefinementTypes} which allows types to
+be indexed by arithmetic expressions. Logical constraints on indices can then be
+used to \textit{refine} types to better characterize their inhabiting objects.
+For instance, a type that produces biased booleans with probability $p$ of
+outputting $\mb{true}$ can be encoded as:
+\begin{lstlisting}
+                $\m{pbools}[p \mid 0 \leq p \leq 1] \triangleq 
+    \oplusP\{ \mb{true}^{p} : \m{pbools}[p]
+           ,\ \mb{false}^{1 - p} : \m{pbools}[p] \}$
+\end{lstlisting}
+Here, the type is indexed by variable $p$ ranging over real numbers between $0$ and $1$.
+For a process providing a channel of type $\m{pbools}[p]$,
+it sends $\mb{true}$ with probability $p$ and $\mb{false}$ with probability $1 - p$.
+Instantiating $p$ can produce the standard PST types; for
+instance, $\m{pbools}[0.5]$ is equivalent to our original probabilistic type $\m{ubools}$.
+More formally, choice types are now annotated $\pchoiceplus{\ell}{p_\ell}{A_\ell}{\ell \in
+L}$ to take arithmetic expressions for $p_\ell$ instead of just constants.
+These expressions may contain quantified variables representing real numbers
+(thus, generalizing refinements from naturals). We refer to these new types as probabilistic
+refinement session types (PRSTs)~\cite{Fu25PLDI}.
+
+As a demonstration, we revisit the $\m{debias}$ process but working
+with parametric probabilities this time.
+\begin{lstlisting}
+  decl debias[p] : pbools[p] |- pbools[0.5]
+  proc c <- debias b =
+    case b ( true => flip $1 - \frac{1}{2*p}$ ( H => c.false; c <- debias b 
+                                | T => c.true; c <- debias b )
+           | false => c.false; c <- debias b )
+\end{lstlisting}
+The $\m{debias}$ process is now itself parameterized by $p$, which
+can be subsequently referred to in the type of the process.
+Furthermore, the $\m{ubools}$ type
+With PRSTs, we perform the same computation as before, except with
+general arithmetic expressions instead of just constants.
+Hence, the probability that $\m{debias}$ outputs $\mb{true}$ is
+$p \times \frac{1}{2p} = 0.5$ which can be obtained by taking
+the weighted sum of the probability of each branch.
+And similarly, the probability of outputting $\mb{false}$ is
+$p \times (1 - \frac{1}{2p}) + (1-p) \times 1 = 0.5$.
+The PRST features automated type checking~\cite{Fu25PLDI} which is
+designed to perform this weighted sum computation automatically by relying on an SMT solver~\cite{Moura08Z3,barbosaCvc52022},
+relieving the programmer of this burden.
+
+\vspace{-0.8em}
+
+\paragraph{\textbf{Expected Cost Analysis and Almost-Sure Termination}}
+Recall the standard guarantee that PSTs provide:
+the probability distribution of messages on a channel must match the
+distribution prescribed by its type.
+Unfortunately, this property holds \emph{if and only if the program
+terminates with probability one}.
+In general though, a program can be non-terminating since PSTs (and PRSTs)
+support recursive process spawning.
+Thus, we need an additional mechanism to address termination.
+
+In our prior work on PSTs~\cite{Das23POPL}, we address this with a
+\emph{type-guided analysis of the expected cost} of session-typed programs.
+To perform the expected cost analysis, we integrate PSTs with existing
+techniques for automatic work analysis with
+session types~\cite{Das18LICS}, which can be seen as an instantiation
+of \emph{automatic amortized resource analysis}
+(AARA)~\cite{Jost03POPL,Hoffmann15ESOP}.
+%
+The core idea is to statically associate a \emph{potential} with each process
+that is used to pay for the (expected) work performed by it.
+%
+A key feature is that this potential can also be \emph{transferred to other
+processes} to cover the work incurred by them, thus allowing \emph{amortization}.
+This technique also generalizes to PRSTs~\cite{Fu25PLDI} where
+the potential functions, like probabilistic type annotations, become arithmetic
+expressions.
+
+We build intuition for the type system by revisiting the previously
+discussed \lst{debias} example where we 
+assume that the cost of flipping is $1$ while all other operations are cost-free.
+Since we only flip in the $\mb{true}$ branch, the expected cost for every
+recursive call to \lst{debias} should be $p$ since the probability
+of the $\mb{true}$ branch is $p$.
+More generally, the expected cost of a program $C = \Sigma p_i \cdot C_i$
+where $C_i$ is the cost of the $i$-th branch and $p_i$ is the probability
+of taking that branch, respectively.
+
+Applying this approach to the \lst{debias} process, we get that the
+potential $q = p \cdot q_T + (1-p) \cdot q_F$ where $q_T$ and $q_F$
+are the costs of the outer $\mb{true}$ and $\mb{false}$ branches
+respectively.
+Further, $q_T = 1$ to pay for the single flip in that branch,
+while $q_F = 0$ since there are no flips in that branch.
+Combining these ideas, we get $q = p$, which matches the precise
+expected cost of the process.
+
+Where does this potential come from? Since the input stream of booleans
+is infinite, there is no way that the \lst{debias} process can store
+enough potential to pay for all booleans in the stream.
+Therefore, we require that the input stream must carry this amount of
+potential; we update the type of the boolean stream to reflect this change:
+\begin{lstlisting}
+                  $\m{pbools}[p] \triangleq \textcolor{red}{\triangleright^{p}} \;
+    \oplusP\{ \mb{true}^{p} : \m{pbools}[p]
+           ,\ \mb{false}^{1 - p} : \m{pbools}[p] \}$
+\end{lstlisting}
+The $\triangleright^{p}$ (in red) type annotation describes
+that the provider must pay $p$ units of potential to the client
+before sending the boolean.
+Type recursion then implies that the provider will pay $p$ units
+of potential for every boolean that it sends.
+Since the \lst{debias} process is the client of the input boolean stream,
+it receives $p$ potential per boolean which is then used to pay for
+the flip.
+Remarkably, this idea generalizes to higher-degree and non-polynomial
+expected cost as well and reduces bound verification to SMT solving.

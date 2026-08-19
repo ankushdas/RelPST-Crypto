@@ -1,0 +1,205 @@
+% \documentclass{NSF}
+\documentclass[10pt,letterpaper]{NSF}
+\pagenumbering{gobble}
+\usepackage{times} % saves space in the text, and I believe it's compatible with the NSF guidelines
+
+% \documentclass[10pt,letterpaper]{article}
+% \input{nsf-mv-template}
+
+\usepackage{wrapfig}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{xspace}
+\usepackage{subcaption}
+\usepackage{amssymb}
+\usepackage{mathpartir}
+% \usepackage{cite}
+% \usepackage{url}
+\usepackage[sort&compress,numbers]{natbib}
+
+\newcommand{\stitle}[1]{\vspace{1ex}\noindent\textbf{#1}}
+
+\include{macros}
+
+% \pagestyle{empty}
+
+\begin{document}
+
+% A. Cover Sheet
+% A number of the boxes contained on the Cover Sheet are
+% electronically pre-filled as part of the FastLane login process
+% Complete the rest of your info there
+
+% B. Project Summary
+%other titles?
+%Type-Theoretic Reasoning for Probabilistic Protocols
+\vspace{-0.5em}
+\subsection*{Overview}
+\vspace{-0.4em}
+Communication protocols are ubiquitous in computational and distributed systems where they characterize complex global system-level behaviors out of the local knowledge of how entities/agents interact.
+Many such protocols are inherently \emph{probabilistic} in nature: system-level behavior is randomized and determined by how different components interact with each other under all probabilistic possibilities.
+To analyze such systems, one must characterize behavior as a parametric probability distribution over system-level observable events.
+Prior work has proposed using \emph{probabilistic session types} (PSTs) as a type-theoretic framework for analyzing such systems.
+Generalizing standard session types that capture interaction protocols as types
+of communication channels, PSTs decorate the types with simple probability annotations that
+govern the probability distribution of each possible interaction.
+Unfortunately, such simple annotations are insufficient to capture complex properties
+of probabilistic protocols, thus making PSTs severely limited in their expressivity.
+In our effort to make PSTs more expressive and practical, this proposal focuses on two extensions: \textbf{modalities for temporal reasoning}, and \textbf{relational reasoning for mechanism design}.
+%
+Manual reasoning about these probabilistic properties is tedious and challenging, and as systems become more complex, this becomes error-prone and infeasible.
+Moreover, the intended properties are usually studied over abstract models of the protocols, rather than on their actual implementations, creating a further reasoning gap which allows for an additional source of errors.
+Motivated by these observations, in this proposal we aim at developing formal tools and abstractions to implement and reason about probabilistic communication protocols.
+
+\vspace{-0.9em}
+
+\paragraph{Keywords:}
+probabilistic reasoning; quantitative analysis; session type systems; relational verification
+
+\vspace{-0.5em}
+
+\subsection*{Intellectual Merit}
+\vspace{-0.4em}
+The merit of this proposal lies in developing novel extensions to the PST methodology to deal with formal properties of complex probabilistic systems.
+Our unique approach is to build upon recent development of probabilistic
+refinement session types (PRSTs) that enhances PSTs with refinements to capture
+lightweight properties including generating symbolic probability distributions
+and providing guarantees on the behavior and cost of randomized protocols.
+For temporal reasoning of distributed services, we will equip PRSTs with time intervals which allows us to analyze throughput and resource utilization and provide mathematical guarantees on latency and availability.
+To assure fairness, efficiency, and incentive compatibility of mechanisms, we will build relational probabilistic session types allowing us to consider properties that can be expressed as relations between two runs of two related protocols.
+We will also further develop the cost analysis mechanism of PRSTs
+for verifying quantitative properties.
+All our extensions will be implemented in open-source prototype domain-specific languages that are used not just to model these systems, but also \emph{implement} them.
+The systems will further be equipped with support for automatic inference of
+probabilistic annotations to reduce programmer burden and improve accessibility.
+The technical challenges include supporting (i) probabilities in the logical layer, (ii) continuous distributions in temporal reasoning, (iii) relational reasoning with types, and (iv) improving usability through
+automated type inference.
+\vspace{-0.5em}
+
+\subsection*{Broader Impacts}
+\vspace{-0.4em}
+% Probabilistic systems are used to describe complex physical and social phenomena.
+Improving how we describe, formalize, and implement probabilistic systems will have a long lasting impact on the way these phenomena are understood in theory and approached in practice.
+Through a specific focus on usability, the proposed research has the potential to make probabilistic protocol modeling accessible to a wide range of practitioners with limited expertise.
+% In addition, this project aims at developing awareness among students of the challenges and the opportunities that probabilistic systems provide.
+The PIs will integrate the results of this research into education at Boston University (BU), including the creation of a new course on communication protocols and freely-available educational online materials.
+The PIs will also continue their work on broadening participation in computing through organization of summer schools (e.g., OPLSS), involvement of undergraduates in research through BU's UROP and NSF’s REU program, and contribution to the BU CS department's plan to broadening participation.
+
+
+
+
+%% PROPOSAL
+
+\newpage
+% \pagenumbering{arabic}
+\input{intro}
+
+\input{background}
+
+\input{overview}
+
+\vspace{-1.2em}
+\section{Intellectual Merit}
+\label{sec:im}
+\vspace{-0.4em}
+
+Although PRSTs combine some powerful features such as
+type and process level recursion, nested probabilistic branches,
+parametric probabilities,
+and almost-sure termination verification,
+they still suffer from some limitations which we plan to address in this proposed work.
+\begin{itemize}
+    \vspace{-0.4em}
+    \item \textbf{Continuous Probabilities}: The timing of messages is never a statically fixed value, rather follows a \emph{continuous probability distribution} over some interval.
+    Prior type systems have no ability to capture these continuous distributions, a feature necessary for temporal reasoning.
+    
+    \vspace{-0.4em}
+    \item \textbf{Relational Properties}: PSTs have no support for
+    relational reasoning about processes, which are central to
+    analyzing the utility of mechanisms.
+\end{itemize}
+\vspace{-0.4em}
+
+This proposal plans to address these limitations: Thrust 1 will focus on the former,
+while Thrust 2 focuses on the latter.
+Thrust 3 proposes to improve usability and accessibility by adding support for
+automated type inference.
+These 3 thrusts encapsulate 8 tasks and Figure~\ref{fig:timeline} describes
+their timeline and dependencies.
+
+% \input{thrust-epi}
+
+\input{thrust-temporal}
+
+\input{thrust-mechanism}
+
+\input{thrust-impl}
+
+\input{timeline}
+
+\input{bi}
+
+
+
+\vspace{-0.8em}
+\section{Results from Prior NSF Support}
+\label{sec:prior-results}
+\vspace{-0.3em}
+% This section is required by the guidelines
+
+\paragraph{PI Ankush Das} is a starting assistant professor and has not received any NSF grant at this time.
+
+\vspace{-0.8em}
+\paragraph{PI Marco Gaboardi}
+\emph{Collaborative Research: SaTC: CORE: Small: Mechanized Cryptographic Reasoning in Separation Logic}, Award \#2314324.
+October 2023-September 2026. Budget \$318,635.00.  
+
+\emph{Intellectual Merit:}
+The project aims at building methods to reason about cryptographic protocols using higher-order concurrent separation logic, including a logic to reason about channels for secure communications in a style akin session types.  This goal is different
+from the one presented here: developing probabilistic session types methodologies to reason about complex communication based system. Even the applications we target, e.g. temporal and relational reasoning require different methodologies from cryptography.
+
+\emph{Broader Impacts:}
+The main impact so far has been through integration of research ideas into education offers and support for graduate students.
+
+\emph{Publications:} The current results include the following
+publications~\cite{ZhangAG24}.
+
+% \textbf{Problem 1} 
+
+% \textbf{Goal 1} Extending probabilistic session types with symbolic probabilities, quantification and refinement types.
+
+% Examples motivations the extensions: SRI (with code), and queueing theory.
+
+% \textbf{Goal 2} Extending probabilistic session types with temporal information and continuous distributions.
+
+% Examples: look at Stephanie's paper or the dining cryptographer in the apex paper.
+
+% \textbf{Goal 3} Design relational probabilistic session types for probabilistic indistinguishability.
+
+% Examples: look at the model checking paper on this.
+
+% \textbf{Goal 4} Design relational probabilistic session types for mechanism design properties.
+
+% \textbf{Goal 5} (relational) Cost analysis for all of them.
+
+% \textbf{Goal 6} Specialized constraint solving for all of them.
+
+\newpage
+\bibliographystyle{abbrvnat}
+\bibliography{references.bib}
+
+\newpage
+
+\input{data-management}
+
+\newpage
+
+\input{mentoring}
+
+\newpage
+
+\section*{List of project personnel and partner organization}
+Ankush Das, PI,  Boston University\\
+PhD students to be identified.
+
+
+\end{document}

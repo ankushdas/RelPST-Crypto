@@ -1,0 +1,180 @@
+\section{Introduction}
+\label{sec:intro}
+
+\vspace{-0.4em}
+\paragraph{Probabilistic Protocols and Challenges}
+% Communication protocols provide a precise formulation of how different components of a system interact.
+As software systems and services become more distributed and decentralized, communication protocols have become fundamental to their operation.
+These protocols facilitate seamless data exchange and synchronization to ensure interconnected components collaborate and optimize resource usage to perform complex tasks efficiently and at scale.
+Such complex coordination introduce their own set of programming challenges~\cite{daSilve00CODES}, however.
+These include handling varying network conditions such as packet corruption, changing topologies~\cite{Liu07NSDI}, critical node failures~\cite{Leesatapornwongsa16ACM}, achieving consensus~\cite{lamport2001paxos,Diego14USENIX}, and resource allocation that is robust to fluctuating demand~\cite{Pantazis13IEEE}.
+% First, distributed protocols do not easily adapt to varying network conditions like packet duplication and corruption, fluctuating traffic loads, and changing topologies.
+% Second, protocols are also not often robust to node failures and disruptions especially when the failure occurs in a critical node (e.g., a leader node in a consensus protocol~\cite{}).
+% Finally, protocols often allocate resources based on worst-case scenarios to ensure reliability, which can lead to inefficient use of bandwidth and processing power when network conditions are less demanding~\citep{Pantazis13IEEE}.
+
+Recognizing these challenges, distributed algorithms often use randomization as a tool to overcome limitations of
+deterministic algorithms.
+The seminal paper by \citet{Lehmann81POPL} shows that distributed systems of probabilistic processes are essentially more powerful than those of deterministic processes.
+As evidence, they show that there is no symmetric fully distributed protocol for dining philosophers' that prevents deadlocks while simultaneously proposing that philosophers can use randomization to determine which fork to acquire first, thereby breaking symmetry and avoiding deadlocks.
+Later, \citet{Itai90IC} demonstrate how probabilities can be utilized to implement a distributed leader election protocol.
+More generally, probabilistic protocols enhance system resilience by distributing the risk of failure, are robust even when some nodes fail or act maliciously, adapt to varying networks more easily, help in evenly distributing the load across the network, and often use fewer messages compared to deterministic protocols.
+
+Given their widespread applications and benefits, randomization has become of paramount importance in practical communication protocols and systems, e.g., routing protocols~\cite{Lindgren04}, data structures like Bloom filters~\cite{Tarkoma12IEEE}, cache management~\cite{Manikantan12ISCA}, etc.
+However, this comes at a cost:
+the state space of a distributed probabilistic computation is extremely large and infeasible to analyze, even for small programs.
+This is mainly due to the complex interplay between probabilities and concurrency, thus introducing two major sources of state space explosion, in addition to node failures, network crashes, etc.
+% Second, \emph{tracking data dependencies} becomes particularly challenging in the presence of random variables.
+% For instance, we can receive an input variable $x$ and then generate a random variable $y$ in the interval $[0,x]$.
+% We cannot express a symbolic value of $y$ in terms of $x$ due to its probabilistic dependency, tracking which is crucial to reasoning of such protocols.
+In addition, for probabilistic systems, users are often interested, not just in qualitative properties such as termination and convergence, but also \emph{quantitative properties} such as probability of certain events or failures.
+Providing such quantitative guarantees requires tracking the probability of each execution trace which quickly becomes infeasible due to the various sources of non-determinism.
+
+Prior research has proposed \emph{probabilistic session types}
+(PSTs)~\cite{AmanC22,Bogdan19EPTCS,Inverso20CONCUR}
+as a type-theoretic framework for analysis of probabilistic protocols.
+Session types~\cite{hondaDyadicInteraction1993,Honda98esop, cairesSessionTypes2010,Caires16mscs} prescribe and enforce structured communication
+patterns between processes by capturing the protocol in which processes
+interact in the type of channel connecting them.
+Type checking then enforces that either end of the channel respects
+this protocol, thus guaranteeing a notion of session fidelity
+(i.e., no communication errors) and deadlock freedom.
+PSTs extend traditional session types by incorporating probabilistic
+type annotations, thus allowing probabilistic choices in message exchanges.
+Types are then utilized to capture the probability distribution of
+each possible exchange over all potential executions, making them adept
+at modeling systems involving randomization.
+Moreover, PSTs still retain the standard properties of session fidelity
+and deadlock freedom, thus posing as a suitable core calculus for
+implementing probabilistic protocols.
+In recent work, we extended PSTs with resource-aware 
+types (NomosPro~\cite{Das23POPL}) for expected cost analysis 
+and refinement types (PReST~\cite{Fu25PLDI}) for symbolic reasoning of
+probabilistic protocols.
+
+\vspace{-0.8em}
+\paragraph{Overview of Proposed Research}
+Despite these advances, there is still a broad class of properties
+that cannot be analyzed by the current mechanisms supported by PSTs.
+In this proposal, we will focus on two such properties: \textbf{timing
+analysis via temporal types}, and \textbf{reasoning about mechanisms
+via relational types} and develop the necessary metatheory crucial
+to this reasoning.
+In addition, an important goal of this proposal is to provide
+programmers with a concurrent probabilistic language that enables
+\textbf{direct reasoning of low-level code} instead of a high-level model
+of the protocol.
+
+% \header{Thrust 1: Probabilistic Refinements for Epidemiology}
+% This is the branch of medical science that deals with studying the spread of infectious diseases (e.g., COVID-19, Ebola) in populations.
+% Since the transmission of these diseases is probabilistic, tracking and predicting such outbreaks necessitates probabilistic reasoning capabilities.
+% Epidemiologists use models like SIR~\cite{Kermack27SIR} and SEIR~\cite{Li95SEIR} to track epidemics.
+% These models become intractable as they start accounting for physiological factors such as changes in infection rate and sociological factors such as 
+% nature of gatherings, rendering manual reasoning impossible.
+
+% Building automated reasoning tools for such models is central to analyzing and preventing epidemics and global pandemics.
+% Our crucial observation here is that \textit{disease spread through a population can be modeled as a communication protocol} where messages can model individual contact.
+% Thus, we propose to integrate probabilistic type refinements~\cite{Xi99popl,pfenningRefinementTypes} into session types to build a typed specification language that tracks transmission rates.
+% Refinements enable symbolic reasoning which is crucial for modeling transmission rates that evolve over time as well as the kind of contact (e.g., physical, droplet, airborne, vector-borne).
+% To automatically infer quantitative metrics such as average duration of quarantining, we plan to integrate our probabilistic session type methodology with resource-aware types~\cite{Das18LICS}.
+% Such quantitative reasoning is crucial when devising healthcare policies and strategies.
+
+\header{Thrust 1: Modalities for Probabilistic Temporal Reasoning}
+Studying the behavior of queues is central to distributed services and the resulting communication protocols amongst them.
+% Industrial distributed services such as cloud, storage, or database services constantly receive billions of requests every second.
+% Handling these requests correctly and efficiently is vital, not only for the usability of these services, but also for the availability of essential services such as online retailers, flight bookings, etc.
+Typically, a distributed service is modeled as a set of communicating processes where requests arrive with a predetermined probability distribution.
+The complexity of such models increases drastically with (i) the number of servers and requests, (ii) handling requests of varying computational costs, and (iii) data dependencies amongst requests, making them challenging to analyze.
+To handle the probability distribution of message arrivals, we plan to generalize temporal operators from prior work~\cite{Das18ICFP} with
+probabilities.
+Since time is a continuous real-valued quantity, the temporal operators need to handle \emph{continuous probability distributions} such as Gaussian, Exponential, and Gamma distributions, a significant departure from prior state-of-the-art techniques that mostly focus on discrete distributions.
+We propose to implement a wide range of optimal scheduling policies and use our type system to verify the most effective policies based on the arrival rate.
+
+Scheduling policies also often depend upon the computational and communication cost of jobs.
+Computing quantitative metrics such as average throughput,  latency, and resource utilization requires making session types resource-aware.
+So far, resource-aware types studied in literature both for sequential~\cite{Hoffmann17POPL,Jost03POPL} and parallel programs~\cite{Hoffmann17POPL,Das18LICS} generally account for discrete cost bounds which do not interact smoothly with continuous real-valued temporal modalities.
+We plan to overcome these challenges by introducing interval session types that equip the type system with time intervals within which messages must be exchanged.
+These intervals can then be combined with continuous probability functions that describe distributions of the timing of message exchanges, a property essential for studying queueing theory.
+
+\header{Thrust 2: Reasoning about Relational Properties of Protocols}
+Mechanism design started as a branch of microeconomics and game theory but has since found widespread interest in computer science~\cite{NisanR01,Anthes10}.
+The goal is to design rules, algorithms, and protocols (more generally called mechanisms) to achieve desired outcomes in economic and social systems. Classical applications include auctions, matching schemes, voting systems, etc.
+Designing mechanisms adds a layer of complexity over designing algorithms,
+as mechanisms not only need to solve a specific task efficiently, which is the common desiderata for algorithms, but they also need to incentivize participants in the mechanism to coordinate to achieve this solution.
+This focus on incentive properties sets mechanism design apart and has led to vast research in devising techniques to support the development and verification of incentive properties for mechanisms~\cite{BorgersKS15}. 
+%
+
+Probabilistic reasoning is a fundamental tool to formalize complex incentive properties of mechanisms, and common solution concepts in this area are probabilistic in nature~\cite{Hartline13}.
+In fact, most mechanisms can be described as concurrent (probabilistic) protocols involving multiple concurrent participants, and, in some cases, some central entity governing the mechanism. This view of mechanisms as concurrent protocols  is a natural fit for the probabilistic session type methodology we aim to explore in this proposal.
+However, the focus on incentive properties poses unique challenges to the session types approach.
+For one, incentive properties are usually expressed in terms of deviations of the participants' choices from their preferences, the latter corresponding to the internal state of participants.
+Capturing these properties may require extending session types to capture, through some form of refinement session types, properties of the \textit{internal state} of participants, with respect to the execution of the protocol.
+Another challenge arises from the fact that incentive properties are often described as \textit{relational properties}, that is, in terms of the behavior of a specific participant versus the behavior of any other participant~\cite{BartheGAHRS15}. 
+Accordingly, we will design a relational extension of session types calculi which will be able to express and verify incentive properties expressed relationally.
+A final challenge arises from the fact that the temporal order of events when the mechanism runs matters and participants' strategies may respond differently based on this ordering.
+To address this, we will extend the \emph{temporal session types} approach to express properties about \textit{strategies}, rather than events.
+Combining these extensions will allow us to model and verify complex incentive properties.
+
+\header{Thrust 3: Implementation and Inference}
+The aforementioned properties are undeniably complex, thus making
+probabilistic type annotations necessary to analyze them complex as well.
+To mitigate this issue and make these type systems more accessible to programmers,
+we plan to develop a high quality open-source prototype implementation.
+In addition to supporting automated type checking, our implementation
+would support \textbf{full type inference} of the probabilistic annotations.
+This proves to be quite challenging in practice for two complementary reasons.
+Unlike traditional languages that consist of a \emph{nominal} type system where
+types are identical if they have the same name, session types naturally have a
+\emph{structural} type system.
+Two types are considered equal when they have the same structure; type names are
+irrelevant.
+
+\emph{Why is this challenging?}
+This means that the standard inference techniques where \emph{base types} are
+inferred before refinements does not apply to our setting.
+In fact, due to their structural nature of typing, there is no concept of base session
+types.
+We address this challenge by first developing a theory of subtyping for PSTs followed
+by inferring the most general type for a process.
+Building on our recent work on inference for refinement session types~\cite{Ueno26ESOP},
+we plan to split inference in two phases: inferring session types (without refinements),  followed by inferring type annotations.
+This second phase brings us to the second challenge which is a practical one: the
+type unification constraints generated by our annotations are often non-linear in
+practice, thus making an efficient algorithm challenging.
+Simply shipping off constraints to an SMT solver is also not feasible as it often
+times out or produces impractical annotations (non-integral or negative).
+In prior work, we have identified a concrete set of optimizations and pre-processing
+of the constraints that are essential for solvers to produce a satisfying assignment.
+We plan to generalize this technique to the domain of probability annotations.
+Finally, to further improve usability, we plan to pay special attention to
+the quality of error messages when inference fails.
+
+
+\vspace{-0.8em}
+\paragraph{Comparison with State-of-the-Art Techniques}
+Most of the existing work on probabilistic reasoning has focused on sequential programs, both imperative~\cite{McIverBook,Morgan96TOPLAS,Audebaud06} and functional~\cite{Sato19POPL}, starting with the seminal work by \citet{Kozen83STOC} on Propositional Dynamic Logic.
+For concurrent systems, there has been recent work on probabilistic reasoning of networking protocols~\cite{smolka2019scalable,ProbNetKAT,bayonet} and developing probabilistic concurrent separation logics for verification~\cite{Tassarotti19POPL} by building on top of the Iris framework~\cite{Jung15POPL}.
+However, most closely related to our proposed research are probabilistic model checking tools such as PRISM~\cite{Kwiatkowska11CAV} and Storm~\cite{CAV:DJK17}.
+They support analysis of both
+discrete- and continuous-time Markov chains~\cite{Kwiatkowska07SFM},
+Markov decision processes~\cite{Forejt11SFM}, probabilistic
+timed automata~\cite{Kwiatkowska07IC}, $\pi$-calculus~\cite{Norman07QEST},
+and randomized distributed algorithms~\cite{Norman04VOSS}.
+
+
+Our proposed research differs from these techniques in a few fundamental aspects.
+First, these model checkers provide a state-based language and a specification logic to specify the model and property to be checked.
+On the other hand, we propose using a type system that describes the probability distribution of message exchanges, serving as a compositional specification that enables modular analysis of processes.
+Second, model checkers only guarantee correctness of an \emph{abstract model} of a protocol and not the actual implementation.
+We propose to close this gap between the model and implementation by unifying the modeling and programming of a protocol in a single language.
+All the probabilistic reasoning would only occur at the type level which can then be \emph{erased} before execution.
+This also reduces programmer burden who does not need to use different tools for analyzing the model and implementation of a protocol.
+And finally, adding support for type inference would further reduce programming overhead and enable symbolic reasoning of protocols in an automated way, a feature that is unique to our proposal.
+
+\vspace{-0.8em}
+\paragraph{Personnel Qualifications}
+PIs Das and Gaboardi have complementary expertise 
+in designing probabilistic reasoning techniques for communication protocols.
+PI Das has done extensive research in the context of type systems, developing refinement session types~\cite{dasRefinements2020,dasVerified2020,Das20FSCD} and preliminary work introducing PSTs~\cite{Das23POPL} along with refinements~\cite{Fu25PLDI}.
+PI Das also has recent work on inference of refinements using an external solver~\cite{Ueno26ESOP}.
+PI Gaboardi has vast experience in probabilistic reasoning: verification techniques for higher-order programs~\cite{Sato19POPL}, program logics for probabilistic programs~\cite{Barthe18ESOP}, and relational reasoning techniques~\cite{Aguirre18ESOP,Amorim19LICS}.
+For quantitative reasoning, PI Das has developed resource-aware~\cite{Das18LICS} and temporal~\cite{Das18ICFP} session types while PI Gaboardi has designed techniques for higher-order~\cite{Rajani21POPL} and relational cost reasoning~\cite{Cicek17POPL,Radicek18POPL,Qu19ICFP}.

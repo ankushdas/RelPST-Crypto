@@ -1,0 +1,104 @@
+\vspace{-0.8em}
+\subsection{Thrust 3: Implementation and Inference}
+\label{subsec:queueing}
+\vspace{-0.3em}
+
+So far, we have focused on the expressivity of the two categories of
+type systems.
+In this thrust, we plan to address the usability aspect of PSTs,
+particularly focusing on implementation and automation.
+As we demonstrated in Section~\ref{sec:background}, the probabilistic
+type annotations is PRSTs are already complex.
+But this complexity dwarfs in comparison to the type annotations
+in temporal session types.
+This is due to a multitude of reasons: first, temporal reasoning is
+not \emph{localized}. A single delay operation caused by waiting for
+a message updates the type of every channel connected to a process.
+Further, these delays are not just constants, but can be arbitrarily
+complex arithmetic expressions, even non-linear depending upon
+the process.
+Branching makes matters worse, when session types from different branches, 
+along with their temporal annotations, need to be unified at join points.
+Computing such types require solving a chain of linear and non-linear
+equations, and doing so manually, for every communication step,
+is infeasible and error-prone.
+
+Thus, to make temporal reasoning with session types practical, we need
+to provide programmers with an efficient type inference algorithm,
+so that the reasoning burden is not on the programmers.
+Numerous techniques have been proposed for inferring refinement types for
+functional programs, starting from ML~\cite{pfenningRefinementTypes}
+where the types were refined by a finite programmer-specified lattice.
+Liquid Types~\cite{Rondon08PLDI} are inferred by first Hindley-Milner
+type unification~\cite{Hindley69AMS,Damas82POPL,Milner78JCSS} for
+base types, followed by liquid constraint generation and solving.
+Unfortunately, these techniques do not generalize to session types
+due to the fact that session types follow \emph{structural} typing, whereas functional languages follow \emph{nominal} typing.
+With nominal typing where type equality and subtyping for base types depends
+on the name, inferring the base type for all intermediate sub-expressions becomes
+decidable and reduces to standard Hindley-Milner inference.
+In contrast, there is no notion of a `base type' with session types and
+therefore, our subtyping rules cannot be separated into subtyping for base
+types and refinements; they mix together naturally.
+Nonetheless, these works are the basis of our recent work on
+type inference for refinement session types~\cite{Ueno26ESOP}.
+We reduce inference also to two stages: first, we delete all refinements,
+and attempt to infer basic session types.
+Next, we restore the refinements and generate arithmetic constraints
+on refinement variables, which are then discharged to the z3 SMT
+solver~\cite{Moura08Z3}.
+Despite this, we had to overcome several technical and practical challenges
+because (i) the most general types are often not the most user-intuitive,
+and (ii) we needed to coerce z3 to solve constraints efficiently.
+In this task, we plan to generalize this technique to probabilistic
+temporsal session types by relying on a probabilistic solver
+like PSMT~\cite{Jia23ASE} or EasyCrypt~\cite{Barthe14FOSAD}.
+
+\header{Task 7:}
+\textit{Design and implement a type inference engine for probabilistic temporal
+session types.}
+
+\vspace{-0.8em}
+\paragraph{\textbf{Bidirectional Type Checking of Relational Session Types}}
+
+Relational type systems~\cite{BartheGAHRS15,Cicek17POPL,Gaboardi13POPL} are designed to express relationships between multiple program executions, e.g., to ensure that strategic deviations by agents do not lead to violations of incentive compatibility.
+Implementing such a type system comes with its own host of challenges
+starting with the high degree of non-determinism due to the presence of
+non-syntax-directed typing rules and conflicting rules for programs
+with the same structure.
+Even relational subtyping in the presence of refinements is far more
+complex than unary subtyping as it relates logical constraints between
+two runs of a program.
+
+To overcome these challenges, PI Gaboardi and collaborators developed
+a bidirectional type checking algorithm~\cite{Cicek19PLDI} with a
+two-step methodology.
+The first step is a type derivation-directed
+translation to a core language with term constructors.
+This step also introduces annotations to resolve the
+nondeterminism in applying the typ-
+ing rules and eliminates relational subtyping by replacing
+it with explicit coercions defined within the core language.
+Next, a bidirectional typing algorithm is designed that is
+sound and complete with respect to the core system.
+They also implement a prototype of RelCost~\cite{Cicek17POPL}
+using this strategy.
+
+We plan on leveraging this methodology and extending it to PSTs.
+Our prior work on PSTs and PRSTs already features an implemention with
+bidirectional type checking.
+It first \emph{guesses} intermediate channel types with refinement
+variables and generate constraints on these variables during its
+type checking phase.
+Next, these constraints are discharged to a solver~\cite{barbosaCvc52022,Moura08Z3} which generates concrete
+instantiations for the refinement variables, thus inferring all
+intermediate types.
+We plan to generalize this technique to relational types.
+First, a phase of relational constraint generation that maps high-level
+mechanism descriptions into a system of logical constraints over pairs of expressions using, for instance, a dependent refinement type system with relational refinements.
+Then, in the constraint solving phase, the system reduces relational constraints to a decidable fragment typically by encoding into SMT-solvable first-order logic, leveraging theories like linear arithmetic and uninterpreted functions. To ensure scalability, we will aggressively
+prune infeasible constraint branches, cache sub-derivations, and utilize structural properties of mechanisms to minimize the relational search space. Overall, the goal is to infer not just sound but precise types that can be used to statically certify mechanism properties without manual annotations, which in turn enables verified design of complex auctions, voting systems, or matching markets.
+
+\header{Task 7:}
+\textit{Implement a bidirectional type checker for probabilistic
+relational session types.}

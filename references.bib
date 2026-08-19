@@ -1,0 +1,2543 @@
+@inproceedings{Cicek19PLDI,
+author = {\c{C}i\c{c}ek, Ezgi and Qu, Weihao and Barthe, Gilles and Gaboardi, Marco and Garg, Deepak},
+title = {Bidirectional type checking for relational properties},
+year = {2019},
+isbn = {9781450367127},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+zurl = {https://doi.org/10.1145/3314221.3314603},
+doi = {10.1145/3314221.3314603},
+abstract = {Relational type systems have been designed for several applications including information flow, differential privacy, and cost analysis. In order to achieve the best results, these systems often use relational refinements and relational effects to maximally exploit the similarity in the structure of the two programs being compared. Relational type systems are appealing for relational properties because they deliver simpler and more precise verification than what could be derived from typing the two programs separately. However, relational type systems do not yet achieve the practical appeal of their non-relational counterpart, in part because of the lack of a general foundation for implementing them.  In this paper, we take a step in this direction by developing bidirectional relational type checking for systems with relational refinements and effects. Our approach achieves the benefits of bidirectional type checking, in a relational setting. In particular, it significantly reduces the need for typing annotations through the combination of type checking and type inference. In order to highlight the foundational nature of our approach, we develop bidirectional versions of several relational type systems which incrementally combine many different components needed for expressive relational analysis.},
+booktitle = {Proceedings of the 40th ACM SIGPLAN Conference on Programming Language Design and Implementation},
+pages = {533–547},
+numpages = {15},
+keywords = {Bidirectional type-checking, refinement types, relational type systems, type-and-effect systems},
+location = {Phoenix, AZ, USA},
+series = {PLDI 2019}
+}
+
+@inproceedings{Gaboardi13POPL,
+author = {Gaboardi, Marco and Haeberlen, Andreas and Hsu, Justin and Narayan, Arjun and Pierce, Benjamin C.},
+title = {Linear dependent types for differential privacy},
+year = {2013},
+isbn = {9781450318327},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+zurl = {https://doi.org/10.1145/2429069.2429113},
+doi = {10.1145/2429069.2429113},
+abstract = {Differential privacy offers a way to answer queries about sensitive information while providing strong, provable privacy guarantees, ensuring that the presence or absence of a single individual in the database has a negligible statistical effect on the query's result. Proving that a given query has this property involves establishing a bound on the query's sensitivity---how much its result can change when a single record is added or removed.A variety of tools have been developed for certifying that a given query differentially private. In one approach, Reed and Pierce [34] proposed a functional programming language, Fuzz, for writing differentially private queries. Fuzz uses linear types to track sensitivity and a probability monad to express randomized computation; it guarantees that any program with a certain type is differentially private. Fuzz can successfully verify many useful queries. However, it fails when the sensitivity analysis depends on values that are not known statically.We present DFuzz, an extension of Fuzz with a combination of linear indexed types and lightweight dependent types. This combination allows a richer sensitivity analysis that is able to certify a larger class of queries as differentially private, including ones whose sensitivity depends on runtime information. As in Fuzz, the differential privacy guarantee follows directly from the soundness theorem of the type system. We demonstrate the enhanced expressivity of DFuzz by certifying differential privacy for a broad class of iterative algorithms that could not be typed previously.},
+booktitle = {Proceedings of the 40th Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages},
+pages = {357–370},
+numpages = {14},
+keywords = {dependent types, differential privacy, linear logic, type systems},
+location = {Rome, Italy},
+series = {POPL '13}
+}
+
+@article{10.1145/2480359.2429113,
+author = {Gaboardi, Marco and Haeberlen, Andreas and Hsu, Justin and Narayan, Arjun and Pierce, Benjamin C.},
+title = {Linear dependent types for differential privacy},
+year = {2013},
+issue_date = {January 2013},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {48},
+number = {1},
+issn = {0362-1340},
+zurl = {https://doi.org/10.1145/2480359.2429113},
+doi = {10.1145/2480359.2429113},
+abstract = {Differential privacy offers a way to answer queries about sensitive information while providing strong, provable privacy guarantees, ensuring that the presence or absence of a single individual in the database has a negligible statistical effect on the query's result. Proving that a given query has this property involves establishing a bound on the query's sensitivity---how much its result can change when a single record is added or removed.A variety of tools have been developed for certifying that a given query differentially private. In one approach, Reed and Pierce [34] proposed a functional programming language, Fuzz, for writing differentially private queries. Fuzz uses linear types to track sensitivity and a probability monad to express randomized computation; it guarantees that any program with a certain type is differentially private. Fuzz can successfully verify many useful queries. However, it fails when the sensitivity analysis depends on values that are not known statically.We present DFuzz, an extension of Fuzz with a combination of linear indexed types and lightweight dependent types. This combination allows a richer sensitivity analysis that is able to certify a larger class of queries as differentially private, including ones whose sensitivity depends on runtime information. As in Fuzz, the differential privacy guarantee follows directly from the soundness theorem of the type system. We demonstrate the enhanced expressivity of DFuzz by certifying differential privacy for a broad class of iterative algorithms that could not be typed previously.},
+journal = {SIGPLAN Not.},
+month = jan,
+pages = {357–370},
+numpages = {14},
+keywords = {dependent types, differential privacy, linear logic, type systems}
+}
+
+
+
+@inproceedings{Rondon08PLDI,
+  author    = {Rondon, Patrick M. and Kawaguci, Ming and Jhala, Ranjit},
+  title     = {Liquid types},
+  year      = {2008},
+  isbn      = {9781595938602},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  zurl       = {https://doi.org/10.1145/1375581.1375602},
+  doi       = {10.1145/1375581.1375602},
+  abstract  = {We present Logically Qualified Data Types, abbreviated to Liquid Types, a system that combines Hindley-Milner type inference with Predicate Abstraction to automatically infer dependent types precise enough to prove a variety of safety properties. Liquid types allow programmers to reap many of the benefits of dependent types, namely static verification of critical properties and the elimination of expensive run-time checks, without the heavy price of manual annotation. We have implemented liquid type inference in DSOLVE, which takes as input an OCAML program and a set of logical qualifiers and infers dependent types for the expressions in the OCAML program. To demonstrate the utility of our approach, we describe experiments using DSOLVE to statically verify the safety of array accesses on a set of OCAML benchmarks that were previously annotated with dependent types as part of the DML project. We show that when used in conjunction with a fixed set of array bounds checking qualifiers, DSOLVE reduces the amount of manual annotation required for proving safety from 31\% of program text to under 1\%.},
+  booktitle = {Proceedings of the 29th ACM SIGPLAN Conference on Programming Language Design and Implementation},
+  pages     = {159–169},
+  numpages  = {11},
+  keywords  = {dependent types, hindley-milner, predicate abstraction, type inference},
+  location  = {Tucson, AZ, USA},
+  series    = {PLDI '08}
+}
+
+@inproceedings{Damas82POPL,
+  author    = {Damas, Luis and Milner, Robin},
+  title     = {Principal type-schemes for functional programs},
+  year      = {1982},
+  isbn      = {0897910656},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  zurl       = {https://doi.org/10.1145/582153.582176},
+  doi       = {10.1145/582153.582176},
+  booktitle = {Proceedings of the 9th ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages},
+  pages     = {207–212},
+  numpages  = {6},
+  location  = {Albuquerque, New Mexico},
+  series    = {POPL '82}
+}
+
+@article{Hindley69AMS,
+ ISSN = {00029947},
+ zurl = {http://www.jstor.org/stable/1995158},
+ author = {R. Hindley},
+ journal = {Transactions of the American Mathematical Society},
+ pages = {29--60},
+ publisher = {American Mathematical Society},
+ title = {The Principal Type-Scheme of an Object in Combinatory Logic},
+ zurldate = {2025-09-08},
+ volume = {146},
+ year = {1969}
+}
+
+@article{Milner78JCSS,
+title = {A theory of type polymorphism in programming},
+journal = {Journal of Computer and System Sciences},
+volume = {17},
+number = {3},
+pages = {348-375},
+year = {1978},
+issn = {0022-0000},
+doi = {https://doi.org/10.1016/0022-0000(78)90014-4},
+zurl = {https://www.sciencedirect.com/science/article/pii/0022000078900144},
+author = {Robin Milner},
+abstract = {The aim of this work is largely a practical one. A widely employed style of programming, particularly in structure-processing languages which impose no discipline of types, entails defining procedures which work well on objects of a wide variety. We present a formal type discipline for such polymorphic procedures in the context of a simple programming language, and a compile time type-checking algorithm W which enforces the discipline. A Semantic Soundness Theorem (based on a formal semantics for the language) states that well-type programs cannot “go wrong” and a Syntactic Soundness Theorem states that if W accepts a program then it is well typed. We also discuss extending these results to richer languages; a type-checking algorithm based on W is in fact already implemented and working, for the metalanguage ML in the Edinburgh LCF system.}
+}
+
+@inproceedings{Binder22TYDE,
+  author    = {Binder, David and Skupin, Ingo and L\"{a}wen, David and Ostermann, Klaus},
+  title     = {Structural refinement types},
+  year      = {2022},
+  isbn      = {9781450394390},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  zurl       = {https://doi.org/10.1145/3546196.3550163},
+  doi       = {10.1145/3546196.3550163},
+  abstract  = {Static types are a great form of lightweight static analysis. But sometimes a type like List is too coarse – we would also like to work with its refinements like non-empty lists, or lists containing exactly 42 elements. Dependent types allow for this, but they impose a heavy proof burden on the programmer. We want the checking and inference of refinements to be fully automatic. In this article we present a simple refinement type system and inference algorithm which uses only variants of familiar concepts from constraint-based type inference. Concretely, we build on the algebraic subtyping approach and extend it with typing rules which combine properties of nominal and structural type systems in a novel way. Despite the simplicity of our approach, the resulting type system is very expressive and allows to specify and infer non-trivial properties of programs.},
+  booktitle = {Proceedings of the 7th ACM SIGPLAN International Workshop on Type-Driven Development},
+  pages     = {15–27},
+  numpages  = {13},
+  keywords  = {Structural Types, Refinement Types, Nominal Types, Algebraic Subtyping},
+  location  = {Ljubljana, Slovenia},
+  series    = {TyDe 2022}
+}
+
+
+@InProceedings{Bocchi14CONCUR,
+author="Bocchi, Laura
+and Yang, Weizhen
+and Yoshida, Nobuko",
+editor="Baldan, Paolo
+and Gorla, Daniele",
+title="Timed Multiparty Session Types",
+booktitle="CONCUR 2014 -- Concurrency Theory",
+year="2014",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="419--434",
+abstract="We propose a typing theory, based on multiparty session types, for modular verification of real-time choreographic interactions. To model real-time implementations, we introduce a simple calculus with delays and a decidable static proof system. The proof system ensures type safety and time-error freedom, namely processes respect the prescribed timing and causalities between interactions. A decidable condition on timed global types guarantees time-progress for validated processes with delays, and gives a sound and complete characterisation of a new class of CTAs with general topologies that enjoys progress and liveness.",
+isbn="978-3-662-44584-6"
+}
+
+@inproceedings{Gimenez16POPL,
+author = {Gimenez, St\'{e}phane and Moser, Georg},
+title = {The complexity of interaction},
+year = {2016},
+isbn = {9781450335492},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+zurl = {https://doi.org/10.1145/2837614.2837646},
+doi = {10.1145/2837614.2837646},
+abstract = {In this paper, we analyze the complexity of functional programs written in the interaction-net computation model, an asynchronous, parallel and confluent model that generalizes linear-logic proof nets. Employing user-defined sized and scheduled types, we certify concrete time, space and space-time complexity bounds for both sequential and parallel reductions of interaction-net programs by suitably assigning complexity potentials to typed nodes. The relevance of this approach is illustrated on archetypal programming examples. The provided analysis is precise, compositional and is, in theory, not restricted to particular complexity classes.},
+booktitle = {Proceedings of the 43rd Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages},
+pages = {243–255},
+numpages = {13},
+keywords = {Interaction Nets, Linear Logic, Program Analysis, Sequential and Parallel Reductions, Time and Space Bounds},
+location = {St. Petersburg, FL, USA},
+series = {POPL '16}
+}
+
+@article{Neykova17FAC,
+author = {Neykova, Rumyana and Bocchi, Laura and Yoshida, Nobuko},
+title = {Timed runtime monitoring for multiparty conversations},
+year = {2017},
+issue_date = {Sep 2017},
+publisher = {Springer-Verlag},
+address = {Berlin, Heidelberg},
+volume = {29},
+number = {5},
+issn = {0934-5043},
+zurl = {https://doi.org/10.1007/s00165-017-0420-8},
+doi = {10.1007/s00165-017-0420-8},
+abstract = {We propose a dynamic verification framework for protocols in real-time distributed systems. The framework is based on Scribble, a tool-chain for design and verification of choreographies based on multiparty session types, which we have developed with our industrial partners. Drawing from recent work on multiparty session types for real-time interactions, we extend Scribble with clocks, resets, and clock predicates in order to constrain the times in which interactions occur. We present a timed API for Python to program distributed implementations of Scribble specifications. A dynamic verification framework ensures the safe execution of applications written with our timed API: we have implemented dedicated runtime monitors that check that each interaction occurs at a correct timing with respect to the corresponding Scribble specification. To demonstrate the practicality of the proposed framework, we express and verify four categories of widely used temporal patterns from use cases in literature. We analyse the performance of our implementation via benchmarking and show negligible overhead.},
+journal = {Form. Asp. Comput.},
+month = sep,
+pages = {877–910},
+numpages = {34},
+keywords = {Scribble, Verification, Runtime monitoring, Real time, Protocols, Session types}
+}
+
+@InProceedings{Ueno26ESOP,
+author="Ueno, Toby
+and Das, Ankush",
+title="Practical Refinement Session Type Inference",
+booktitle="Programming Languages and Systems",
+year="2026 (to appear)",
+publisher="Springer Nature Switzerland",
+address="Cham",
+}
+
+
+@article{Fu25PLDI,
+author = {Fu, Qiancheng and Das, Ankush and Gaboardi, Marco},
+title = {Probabilistic Refinement Session Types},
+year = {2025},
+issue_date = {June 2025},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {9},
+number = {PLDI},
+zurl = {https://doi.org/10.1145/3729317},
+doi = {10.1145/3729317},
+abstract = {Session types provide a formal type system to define and verify communication protocols between message-passing processes. In order to analyze randomized systems, recent works have extended session types with probabilistic type constructors. Unfortunately, all the proposed extensions only support constant probabilities which limits their applicability to real-world systems. Our work addresses this limitation by introducing probabilistic refinement session types which enable symbolic reasoning for concurrent probabilistic systems in a core calculus we call PReST. The type system is carefully designed to be a conservative extension of refinement session types and supports both probabilistic and regular choice type operators. We also implement PReST in a prototype which we use for validating probabilistic concurrent programs. The added expressive power leads to significant challenges, both in the meta theory and implementation of PReST, particularly with type checking: it requires reconstructing intermediate types for channels when type checking probabilistic branching expressions. The theory handles this by semantically quantifying refinement variables in probabilistic typing rules, a deviation from standard refinement type systems. The implementation relies on a bi-directional type checker that uses an SMT solver to reconstruct the intermediate types minimizing annotation overhead and increasing usability. To guarantee that probabilistic processes are almost-surely terminating, we integrate cost analysis into our type system to obtain expected upper bounds on recursion depth. We evaluate PReST on a wide variety of benchmarks from 4 categories: (i) randomized distributed protocols such as Itai and Rodeh's leader election, bounded retransmission, etc., (ii) parametric Markov chains such as random walks, (iii) probabilistic analysis of concurrent data structures such as queues, and (iv) distributions obtained by composing uniform distributions using operators like max, and sum. Our experiments show that the PReST type checker scales to large programs with sophisticated probabilistic distributions.},
+journal = {Proc. ACM Program. Lang.},
+month = jun,
+articleno = {214},
+numpages = {26},
+keywords = {Message-passing Concurrency, Probabilistic Reasoning, Refinement Types, Resource Analysis, Session Types}
+}
+
+@inproceedings{daSilve00CODES,
+author = {da Silva, J. L. and Sgroi, M. and De Bernardinis, F. and Li, S. F. and Sangiovanni-Vincentelli, A. and Rabaey, J.},
+title = {Wireless protocols design: challenges and opportunities},
+year = {2000},
+isbn = {1581132689},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+zurl = {https://doi.org/10.1145/334012.334044},
+doi = {10.1145/334012.334044},
+booktitle = {Proceedings of the Eighth International Workshop on Hardware/Software Codesign},
+pages = {147–151},
+numpages = {5},
+keywords = {case study, communication refinement, function/architecture co-design, wireless protocol design},
+location = {San Diego, California, USA},
+series = {CODES '00}
+}
+
+@INPROCEEDINGS {Chakraborty25ICSE,
+author = { Chakraborty, Saikat and Ebner, Gabriel and Bhat, Siddharth and Fakhoury, Sarah and Fatima, Sakina and Lahiri, Shuvendu and Swamy, Nikhil },
+booktitle = { 2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE) },
+title = {{ Towards Neural Synthesis for SMT-assisted Proof-Oriented Programming }},
+year = {2025},
+volume = {},
+ISSN = {1558-1225},
+pages = {13-25},
+abstract = { Proof-oriented programs mix computational content with proofs of program correctness. However, the human effort involved in programming and proving is still substantial, despite the use of Satisfiability Modulo Theories (SMT) solvers to automate proofs in languages such as F*. Seeking to spur research on using AI to automate the construction of proof-oriented programs, we curate a dataset of 600K lines of open-source F* programs and proofs, including software used in production systems ranging from Windows and Linux to Python and Firefox. Our dataset includes around 32K top-level F* definitions, each representing a type-directed program and proof synthesis problem---producing a definition given a formal specification expressed as an F* type. We provide a program-fragment checker that queries F* to check the correctness of candidate solutions. We believe this is the largest corpus of SMT-assisted program proofs coupled with a reproducible program-fragment checker. Grounded in this dataset, we investigate the use of AI to synthesize programs and their proofs in F*, with promising results. Our main finding in that the performance of fine-tuned smaller language models (such as Phi-2 or StarCoder) compare favorably with large language models (such as GPT-4), at a much lower computational cost. We also identify various type-based retrieval augmentation techniques and find that they boost performance significantly. With detailed error analysis and case studies, we identify potential strengths and weaknesses of models and techniques and suggest directions for future improvements. },
+keywords = {Proof-Oriented-Programing;AI for Code;AI for proofs;Reliable Programming with AI;PoPAI;LLM for Code;LLM for Proofs},
+doi = {10.1109/ICSE55347.2025.00002},
+zurl = {https://doi.ieeecomputersociety.org/10.1109/ICSE55347.2025.00002},
+publisher = {IEEE Computer Society},
+address = {Los Alamitos, CA, USA},
+month =May}
+
+
+
+@inproceedings{Jung15POPL,
+author = {Jung, Ralf and Swasey, David and Sieczkowski, Filip and Svendsen, Kasper and Turon, Aaron and Birkedal, Lars and Dreyer, Derek},
+title = {Iris: Monoids and Invariants as an Orthogonal Basis for Concurrent Reasoning},
+year = {2015},
+isbn = {9781450333009},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+zurl = {https://doi.org/10.1145/2676726.2676980},
+doi = {10.1145/2676726.2676980},
+abstract = {We present Iris, a concurrent separation logic with a simple premise: monoids and invariants are all you need. Partial commutative monoids enable us to express---and invariants enable us to enforce---user-defined *protocols* on shared state, which are at the conceptual core of most recent program logics for concurrency. Furthermore, through a novel extension of the concept of a *view shift*, Iris supports the encoding of *logically atomic specifications*, i.e., Hoare-style specs that permit the client of an operation to treat the operation essentially as if it were atomic, even if it is not.},
+booktitle = {Proceedings of the 42nd Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages},
+pages = {637–650},
+numpages = {14},
+keywords = {separation logic, partial commutative monoids, invariants, higher-order logic, fine-grained concurrency, compositional verification, atomicity},
+location = {Mumbai, India},
+series = {POPL '15}
+}
+
+
+
+@inproceedings {Liu07NSDI,
+	author = {Xuezheng Liu and Wei Lin and Aimin Pan and Zheng Zhang},
+	title = {{WiDS} Checker: Combating Bugs in Distributed Systems },
+	booktitle = {4th USENIX Symposium on Networked Systems Design \& Implementation (NSDI 07)},
+	year = {2007},
+	address = {Cambridge, MA},
+	zurl = {https://www.usenix.org/conference/nsdi-07/wids-checker-combating-bugs-distributed-systems},
+	publisher = {USENIX Association},
+	month = apr
+}
+
+@article{Leesatapornwongsa16ACM,
+author = {Leesatapornwongsa, Tanakorn and Lukman, Jeffrey F. and Lu, Shan and Gunawi, Haryadi S.},
+title = {TaxDC: A Taxonomy of Non-Deterministic Concurrency Bugs in Datacenter Distributed Systems},
+year = {2016},
+issue_date = {April 2016},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {51},
+number = {4},
+issn = {0362-1340},
+zurl = {https://doi.org/10.1145/2954679.2872374},
+doi = {10.1145/2954679.2872374},
+journal = {SIGPLAN Not.},
+month = {mar},
+pages = {517–530},
+numpages = {14},
+keywords = {software testing, distributed systems, concurrency bugs}
+}
+
+@article{lamport2001paxos,
+author = {Lamport, Leslie},
+title = {Paxos Made Simple},
+year = {2001},
+month = {December},
+abstract = {At the PODC 2001 conference, I got tired of everyone saying how difficult it was to understand the Paxos algorithm, published in [122]. Although people got so hung up in the pseudo-Greek names that they found the paper hard to understand, the algorithm itself is very simple. So, I cornered a couple of people at the conference and explained the algorithm to them orally, with no paper. When I got home, I wrote down the explanation as a short note, which I later revised based on comments from Fred Schneider and Butler Lampson. The current version is 13 pages long, and contains no formula more complicated than n1 > n2.},
+zurl = {https://www.microsoft.com/en-us/research/publication/paxos-made-simple/},
+pages = {51-58},
+journal = {ACM SIGACT News (Distributed Computing Column) 32, 4 (Whole Number 121, December 2001)},
+edition = {ACM SIGACT News (Distributed Computing Column) 32, 4 (Whole Number 121, December 2001)},
+}
+
+@inproceedings {Diego14USENIX,
+	author = {Diego Ongaro and John Ousterhout},
+	title = {In Search of an Understandable Consensus Algorithm},
+	booktitle = {2014 USENIX Annual Technical Conference (USENIX ATC 14)},
+	year = {2014},
+	isbn = {978-1-931971-10-2},
+	address = {Philadelphia, PA},
+	pages = {305--319},
+	zurl = {https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro},
+	publisher = {USENIX Association},
+	month = jun
+}
+
+@ARTICLE{Pantazis13IEEE,
+  author={Pantazis, Nikolaos A. and Nikolidakis, Stefanos A. and Vergados, Dimitrios D.},
+  journal={IEEE Communications Surveys & Tutorials}, 
+  title={Energy-Efficient Routing Protocols in Wireless Sensor Networks: A Survey}, 
+  year={2013},
+  volume={15},
+  number={2},
+  pages={551-591},
+  keywords={Wireless sensor networks;Routing protocols;Sensors;Energy consumption;Routing;Wireless communication;Routing Protocols;Energy Efficiency;Wireless Sensor Networks},
+  doi={10.1109/SURV.2012.062612.00084}}
+
+@inproceedings{Lehmann81POPL,
+author={Lehmann, Daniel and Rabin, Michael O.},
+title={On the advantages of free choice: a symmetric and fully distributed solution to the dining philosophers problem},
+year = {1981},
+isbn = {089791029X},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+zurl = {https://doi.org/10.1145/567532.567547},
+doi = {10.1145/567532.567547},
+booktitle = {Proceedings of the 8th ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages},
+pages = {133–138},
+numpages = {6},
+location = {Williamsburg, Virginia},
+series = {POPL '81}
+}
+
+@article{Itai90IC,
+title = {Symmetry breaking in distributed networks},
+journal = {Information and Computation},
+volume = {88},
+number = {1},
+pages = {60-87},
+year = {1990},
+issn = {0890-5401},
+doi = {https://doi.org/10.1016/0890-5401(90)90004-2},
+zurl = {https://www.sciencedirect.com/science/article/pii/0890540190900042},
+author = {Alon Itai and Michael Rodeh},
+}
+
+@InProceedings{Lindgren04,
+author="Lindgren, Anders
+and Doria, Avri
+and Schel{\'e}n, Olov",
+editor="Dini, Petre
+and Lorenz, Pascal
+and de Souza, Jos{\'e} Neuman",
+title="Probabilistic Routing in Intermittently Connected Networks",
+booktitle="Service Assurance with Partial and Intermittent Resources",
+year="2004",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="239--254",
+isbn="978-3-540-27767-5"
+}
+
+@ARTICLE{Tarkoma12IEEE,
+  author={Tarkoma, Sasu and Rothenberg, Christian Esteve and Lagerspetz, Eemil},
+  journal={IEEE Communications Surveys & Tutorials}, 
+  title={Theory and Practice of Bloom Filters for Distributed Systems}, 
+  year={2012},
+  volume={14},
+  number={1},
+  pages={131-155},
+  keywords={Probabilistic logic;Arrays;Fingerprint recognition;Filtering theory;Peer to peer computing;Bismuth;Bloom filters;probabilistic structures;distributed systems},
+  doi={10.1109/SURV.2011.031611.00024}}
+
+@INPROCEEDINGS{Manikantan12ISCA,
+  author={Manikantan, R and Rajan, Kaushik and Govindarajan, R},
+  booktitle={2012 39th Annual International Symposium on Computer Architecture (ISCA)}, 
+  title={Probabilistic Shared Cache Management (PriSM)}, 
+  year={2012},
+  volume={},
+  number={},
+  pages={428-439},
+  keywords={Resource management;Hardware;Radiation detectors;Quality of service;Probabilistic logic;Probability distribution;Measurement},
+  doi={10.1109/ISCA.2012.6237037}}
+
+@incollection{girardLinearLogic1995,
+  edition    = {1},
+  title      = {Linear {Logic}: its syntax and semantics},
+  isbn       = {978-0-521-55961-4 978-0-511-62915-0},
+  shorttitle = {Linear {Logic}},
+  zurl        = {https://www.cambridge.org/core/product/identifier/CBO9780511629150A008/type/book_part},
+  language   = {en},
+  zurldate    = {2024-02-14},
+  booktitle  = {Advances in {Linear} {Logic}},
+  publisher  = {Cambridge University Press},
+  author     = {Girard, J.-Y.},
+  editor     = {Girard, Jean-Yves and Lafont, Yves and Regnier, Laurent},
+  month      = jun,
+  year       = {1995},
+  doi        = {10.1017/CBO9780511629150.002},
+  pages      = {1--42}
+}
+
+@article{Girard87tcs,
+  author  = {Jean-Yves Girard},
+  title   = {Linear Logic},
+  journal = {Theoretical Computer Science},
+  year    = 1987,
+  volume  = 50,
+  pages   = {1--102}
+}
+
+
+@Article{Gay05acta,
+  author =       {Simon J. Gay and Malcolm Hole},
+  title =        {Subtyping for Session Types in the {$\pi$}-Calculus},
+  journal =      {Acta Informatica},
+  year =         2005,
+  volume =    42,
+  number =    {2--3},
+  pages =     {191--225}
+}
+
+@inproceedings{Honda98esop,
+  author    = {Honda, Kohei
+               and Vasconcelos, Vasco T.
+               and Kubo, Makoto},
+  editor    = {Hankin, Chris},
+  title     = {Language primitives and type discipline for structured communication-based programming},
+  booktitle = {Programming Languages and Systems},
+  year      = {1998},
+  publisher = {Springer Berlin Heidelberg},
+  address   = {Berlin, Heidelberg},
+  pages     = {122--138},
+  isbn      = {978-3-540-69722-0}
+}
+
+@inproceedings{Honda08POPL,
+  author    = {Honda, Kohei and Yoshida, Nobuko and Carbone, Marco},
+  title     = {Multiparty Asynchronous Session Types},
+  booktitle = {Proceedings of the 35th Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages},
+  series    = {POPL '08},
+  year      = {2008},
+  isbn      = {978-1-59593-689-9},
+  location  = {San Francisco, California, USA},
+  pages     = {273--284},
+  numpages  = {12},
+  zurl       = {http://doi.acm.org/10.1145/1328438.1328472},
+  doi       = {10.1145/1328438.1328472},
+  acmid     = {1328472},
+  publisher = {ACM},
+  address   = {New York, NY, USA},
+  keywords  = {causality, choreography, communications, mobile processes, multiparty, session types, structured programming}
+}
+
+@article{Caires16mscs,
+  author  = {Caires, Lu{\'\i}s and Pfenning, Frank and Toninho, Bernardo},
+  year    = {2014},
+  month   = {11},
+  pages   = {},
+  title   = {Linear Logic Propositions as Session Types},
+  volume  = {760},
+  journal = {Mathematical Structures in Computer Science},
+  optdoi  = {10.1017/S0960129514000218}
+}
+
+@incollection{hondaDyadicInteraction1993,
+  address   = {Berlin, Heidelberg},
+  title     = {Types for dyadic interaction},
+  volume    = {715},
+  isbn      = {978-3-540-57208-4 978-3-540-47968-0},
+  zurl       = {http://link.springer.com/10.1007/3-540-57208-2_35},
+  abstract  = {We formulate a \$tyl\$) \$ecl\$ forlualisul for (,\$onc:tll{\textbackslash}cdot 1{\textasciicircum}\{{\textbackslash}cdot\}cncy\$ wllcre types denote frecly composable structure of dyadic interaction in the symlnetric . \$s{\textbackslash}langle{\textbackslash}vee hcltl(:\$ The resulting calculus is a typed reconstruction of name passing process calculi. Systems with both the explicit an(\$1\$ implicit typing disciplines, where types form a simple hierarchy of types, are presented, which are proved to be in accordance witli each other. A typed variant of bisimilarity is formulated and it is shown that typed -equality \${\textbackslash}beta\$ has a cleali enibedding in the bisimilarity. Nalne reference structure induced by the simple hierarcby of types is studied, wllich fully characterises the typable terms in the set of untyped terms. It turns out that tlle name reference structure results in the deadlock-free property for a subset of terms with a certain regular structure, showing bellavionral signiﬁcance of the simple type discipline.},
+  language  = {en},
+  zurldate   = {2024-02-14},
+  booktitle = {{CONCUR}'93},
+  publisher = {Springer Berlin Heidelberg},
+  author    = {Honda, Kohei},
+  editor    = {Goos, G. and Hartmanis, J. and Best, Eike},
+  year      = {1993},
+  doi       = {10.1007/3-540-57208-2_35},
+  note      = {Series Title: Lecture Notes in Computer Science},
+  pages     = {509--523}
+}
+
+@incollection{cairesSessionTypes2010,
+  address   = {Berlin, Heidelberg},
+  title     = {Session {Types} as {Intuitionistic} {Linear} {Propositions}},
+  volume    = {6269},
+  isbn      = {978-3-642-15374-7 978-3-642-15375-4},
+  zurl       = {http://link.springer.com/10.1007/978-3-642-15375-4_16},
+  abstract  = {Several type disciplines for π-calculi have been proposed in which linearity plays a key role, even if their precise relationship with pure linear logic is still not well understood. In this paper, we introduce a type system for the πcalculus that exactly corresponds to the standard sequent calculus proof system for dual intuitionistic linear logic. Our type system is based on a new interpretation of linear propositions as session types, and provides the ﬁrst purely logical account of all (both shared and linear) features of session types. We show that our type discipline is useful from a programming perspective, and ensures session ﬁdelity, absence of deadlocks, and a tight operational correspondence between π-calculus reductions and cut elimination steps.},
+  language  = {en},
+  zurldate   = {2024-02-14},
+  booktitle = {{CONCUR} 2010 - {Concurrency} {Theory}},
+  publisher = {Springer Berlin Heidelberg},
+  author    = {Caires, Luís and Pfenning, Frank},
+  editor    = {Hutchison, David and Kanade, Takeo and Kittler, Josef and Kleinberg, Jon M. and Mattern, Friedemann and Mitchell, John C. and Naor, Moni and Nierstrasz, Oscar and Pandu Rangan, C. and Steffen, Bernhard and Sudan, Madhu and Terzopoulos, Demetri and Tygar, Doug and Vardi, Moshe Y. and Weikum, Gerhard and Gastin, Paul and Laroussinie, François},
+  year      = {2010},
+  doi       = {10.1007/978-3-642-15375-4_16},
+  note      = {Series Title: Lecture Notes in Computer Science},
+  pages     = {222--236}
+}
+
+@INPROCEEDINGS{Das21CSF,
+  author={Das, Ankush and Balzer, Stephanie and Hoffmann, Jan and Pfenning, Frank and Santurkar, Ishani},
+  booktitle={2021 IEEE 34th Computer Security Foundations Symposium (CSF)}, 
+  title={Resource-Aware Session Types for Digital Contracts}, 
+  year={2021},
+  volume={},
+  number={},
+  pages={1-16},
+  keywords={Computer languages;Upper bound;Fluctuations;Voting;Semantics;Smart contracts;Prototypes;smart contracts;programming languages;session types;resource analysis},
+  doi={10.1109/CSF51468.2021.00004}}
+
+
+@inproceedings{dasVerified2020,
+  address   = {Bologna Italy},
+  title     = {Verified {Linear} {Session}-{Typed} {Concurrent} {Programming}},
+  isbn      = {978-1-4503-8821-4},
+  zurl       = {https://dl.acm.org/doi/10.1145/3414080.3414087},
+  doi       = {10.1145/3414080.3414087},
+  abstract  = {We present a system of linear session types that integrates several features aimed at verification of different properties of concurrent programs, specifically types indexed with arithmetic expressions, linear constraints and quantification. We prove the standard type safety properties of session fidelity and deadlock freedom. In order to control the verbosity of programs we introduce implicit syntax and an algorithm for reconstruction, which is complete under some mild assumptions on the structure of types. We then illustrate the expressive power of our language (called Rast) with a variety of examples, including normalization for the linear λ-calculus, balanced ternary arithmetic, binary counters and tries.},
+  language  = {en},
+  zurldate   = {2024-02-14},
+  booktitle = {Proceedings of the 22nd {International} {Symposium} on {Principles} and {Practice} of {Declarative} {Programming}},
+  publisher = {ACM},
+  author    = {Das, Ankush and Pfenning, Frank},
+  month     = sep,
+  year      = {2020},
+  pages     = {1--15}
+}
+
+@article{dasRefinements2020,
+  title        = {Session {Types} with {Arithmetic} {Refinements}},
+  copyright    = {Creative Commons Attribution 3.0 Unported license, info:eu-repo/semantics/openAccess},
+  issn         = {1868-8969},
+  zurl          = {https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CONCUR.2020.13},
+  doi          = {10.4230/LIPICS.CONCUR.2020.13},
+  abstract     = {Session types statically prescribe bidirectional communication protocols for message-passing processes. However, simple session types cannot specify properties beyond the type of exchanged messages. In this paper we extend the type system by using index reﬁnements from linear arithmetic capturing intrinsic attributes of data structures and algorithms. We show that, despite the decidability of Presburger arithmetic, type equality and therefore also subtyping and type checking are now undecidable, which stands in contrast to analogous dependent reﬁnement type systems from functional languages. We also present a practical, but incomplete algorithm for type equality, which we have used in our implementation of Rast, a concurrent session-typed language with arithmetic index reﬁnements as well as ergometric and temporal types. Moreover, if necessary, the programmer can propose additional type bisimulations that are smoothly integrated into the type equality algorithm.},
+  language     = {en},
+  zurldate      = {2024-03-27},
+  author       = {Das, Ankush and Pfenning, Frank},
+  collaborator = {Konnov, Igor and Kovács, Laura},
+  year         = {2020},
+  keywords     = {Computing methodologies → Concurrent programming languages, Refinement Types, Session Types, Theory of computation → Linear logic, Theory of computation → Logic and verification, Theory of computation → Process calculi, Theory of computation → Type theory, Type Equality},
+  pages        = {18 pages, 512384 bytes},
+  annote       = {SeriesInformation
+                  LIPIcs, Vol. 171, 31st International Conference on Concurrency Theory (CONCUR 2020), pages 13:1-13:18}
+}
+
+@inproceedings{Das20FSCD,
+  author    = {Ankush Das and Frank Pfenning},
+  title     = {{Rast: Resource-Aware Session Types with Arithmetic Refinements (System Description)}},
+  booktitle = {5th International Conference on Formal Structures for Computation and Deduction (FSCD 2020)},
+  pages     = {33:1--33:17},
+  series    = {Leibniz International Proceedings in Informatics (LIPIcs)},
+  isbn      = {978-3-95977-155-9},
+  issn      = {1868-8969},
+  year      = {2020},
+  volume    = {167},
+  editor    = {Zena M. Ariola},
+  publisher = {Schloss Dagstuhl--Leibniz-Zentrum f{\"u}r Informatik},
+  address   = {Dagstuhl, Germany},
+  zurl       = {https://drops.dagstuhl.de/opus/volltexte/2020/12355},
+  urn       = {urn:nbn:de:0030-drops-123558},
+  doi       = {10.4230/LIPIcs.FSCD.2020.33},
+  annote    = {Keywords: Session Types, Resource Analysis, Refinement Types}
+}
+
+@article{dasProbabilistic2023,
+  title    = {Probabilistic {Resource}-{Aware} {Session} {Types}},
+  volume   = {7},
+  issn     = {2475-1421},
+  zurl      = {https://dl.acm.org/doi/10.1145/3571259},
+  doi      = {10.1145/3571259},
+  abstract = {Session types guarantee that message-passing processes adhere to predefined communication protocols.  
+              Prior work on session types has focused on deterministic languages but many message-passing systems, such as Markov chains and randomized distributed algorithms, are probabilistic.  
+              To implement and analyze such systems, this article develops the meta theory of probabilistic session types with an application focus on automatic expected resource analysis.  
+              Probabilistic session types describe probability distributions over messages and are a conservative extension of intuitionistic (binary) session types.  
+              To send on a probabilistic channel, processes have to utilize internal randomness from a probabilistic branching or external randomness from receiving on a probabilistic channel.  
+              The analysis for expected resource bounds is smoothly integrated with the type system and is a variant of automatic amortized resource analysis.  
+              Type inference relies on linear constraint solving to automatically derive symbolic bounds for various cost metrics.  
+              The technical contributions include the meta theory that is based on a novel nested multiverse semantics and a type-reconstruction algorithm that allows flexible mixing of different sources of randomness without burdening the programmer with complex type annotations.  
+              The type system has been implemented in the language NomosPro with linear-time type checking.  
+              Experiments demonstrate that NomosPro is applicable in different domains such as cost analysis of randomized distributed algorithms, analysis of Markov chains, probabilistic analysis of amortized data structures and digital contracts.  
+              NomosPro is also shown to be scalable by (i) implementing two broadcast and a bounded retransmission protocol where messages are dropped with a fixed probability, and (ii) verifying the limiting distribution of a Markov chain with 64 states and 420 transitions.},
+  language = {en},
+  number   = {POPL},
+  zurldate  = {2024-03-05},
+  journal  = {Proceedings of the ACM on Programming Languages},
+  author   = {Das, Ankush and Wang, Di and Hoffmann, Jan},
+  month    = jan,
+  year     = {2023},
+  pages    = {1925--1956}
+}
+
+@article{pfenningRefinementTypes,
+  author     = {Freeman, Tim and Pfenning, Frank},
+  title      = {Refinement types for ML},
+  year       = {1991},
+  issue_date = {June 1991},
+  publisher  = {Association for Computing Machinery},
+  address    = {New York, NY, USA},
+  volume     = {26},
+  number     = {6},
+  issn       = {0362-1340},
+  zurl        = {https://doi.org/10.1145/113446.113468},
+  doi        = {10.1145/113446.113468},
+  journal    = {SIGPLAN Not.},
+  month      = {may},
+  pages      = {268–277},
+  numpages   = {10}
+}
+
+@article{Bogdan19EPTCS,
+  author  = {Aman, Bogdan and Ciobanu, Gabriel},
+  year    = {2019},
+  month   = {09},
+  pages   = {92-106},
+  title   = {Probabilities in Session Types},
+  volume  = {303},
+  journal = {Electronic Proceedings in Theoretical Computer Science},
+  doi     = {10.4204/EPTCS.303.7}
+}
+
+@inproceedings{Inverso20CONCUR,
+  author    = {Inverso, Omar and Melgratti, Hern\'{a}n and Padovani, Luca and Trubiani, Catia and Tuosto, Emilio},
+  title     = {{Probabilistic Analysis of Binary Sessions}},
+  booktitle = {31st International Conference on Concurrency Theory (CONCUR 2020)},
+  pages     = {14:1--14:21},
+  series    = {Leibniz International Proceedings in Informatics (LIPIcs)},
+  isbn      = {978-3-95977-160-3},
+  issn      = {1868-8969},
+  year      = {2020},
+  volume    = {171},
+  editor    = {Konnov, Igor and Kov\'{a}cs, Laura},
+  publisher = {Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik},
+  address   = {Dagstuhl, Germany},
+  zurl       = {https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CONCUR.2020.14},
+  urn       = {urn:nbn:de:0030-drops-128264},
+  doi       = {10.4230/LIPIcs.CONCUR.2020.14},
+  annote    = {Keywords: Probabilistic choices, session types, static analysis, deadlock freedom}
+}
+
+@inproceedings{Helmink94BRP,
+  author    = {Helmink, L.
+               and Sellink, M. P. A.
+               and Vaandrager, F. W.},
+  editor    = {Barendregt, Henk
+               and Nipkow, Tobias},
+  title     = {Proof-checking a data link protocol},
+  booktitle = {Types for Proofs and Programs},
+  year      = {1994},
+  publisher = {Springer Berlin Heidelberg},
+  address   = {Berlin, Heidelberg},
+  pages     = {127--165},
+  abstract  = {A data link protocol developed and used by Philips Electronics is modeled and verified using I/O automata theory. Correctness is computer-checked with the Coq proof development system.},
+  isbn      = {978-3-540-48440-0}
+}
+
+@inproceedings{Griffith13LiqPi,
+  author    = {Griffith, Dennis
+               and Gunter, Elsa L.},
+  editor    = {Brat, Guillaume
+               and Rungta, Neha
+               and Venet, Arnaud},
+  title     = {LiquidPi: Inferrable Dependent Session Types},
+  booktitle = {NASA Formal Methods},
+  year      = {2013},
+  publisher = {Springer Berlin Heidelberg},
+  address   = {Berlin, Heidelberg},
+  pages     = {185--197},
+  abstract  = {The Pi Calculus is a popular formalism for modeling distributed computation. Session Types extend the Pi Calculus with a static, inferable type system. Dependent Types allow for a more precise characterization of the behavior of programs, but in their full generality are not inferable. In this paper, we present LiquidPi an approach that combines the dependent type inferencing of Liquid Types with Honda's Session Types to give a more precise automatically derived description of the behavior of distributed programs. These types can be used to describe/enforce safety properties of distributed systems. We present a type system parametric over an underlying functional language with Pi Calculus connectives and give an inference algorithm for it by means of efficient external solvers and a set of dependent qualifier templates.},
+  isbn      = {978-3-642-38088-4}
+}
+
+@mastersthesis{ZhouThesis,
+  author = {Fangyi Zhou},
+  title  = {Refinement Session Types},
+  school = {Imperial College London},
+  year   = 2019
+}
+
+@inproceedings{Zhou19Fluid,
+  author    = {Zhou, Fangyi and Ferreira, Francisco and Neykova, Rumyana and Yoshida, Nobuko},
+  title     = {{Fluid Types: Statically Verified Distributed Protocols with Refinements}},
+  year      = {2019},
+  maintitle = {European Joint Conferences on Theory and Practice of Software},
+  booktitle = {11th Workshop on Programming Language Approaches to Concurrency and Communication-Centric Software}
+}
+
+@inproceedings{Moura08Z3,
+  author    = {De Moura, Leonardo and Bj\o{}rner, Nikolaj},
+  title     = {Z3: an efficient SMT solver},
+  year      = {2008},
+  isbn      = {3540787992},
+  publisher = {Springer-Verlag},
+  address   = {Berlin, Heidelberg},
+  abstract  = {Satisfiability Modulo Theories (SMT) problem is a decision problem for logical first order formulas with respect to combinations of background theories such as: arithmetic, bit-vectors, arrays, and uninterpreted functions. Z3 is a new and efficient SMT Solver freely available from Microsoft Research. It is used in various software verification and analysis applications.},
+  booktitle = {Proceedings of the Theory and Practice of Software, 14th International Conference on Tools and Algorithms for the Construction and Analysis of Systems},
+  pages     = {337–340},
+  numpages  = {4},
+  location  = {Budapest, Hungary},
+  series    = {TACAS'08/ETAPS'08}
+}
+
+@article{cok2011smt,
+  title   = {The smt-libv2 language and tools: A tutorial},
+  author  = {Cok, David R and others},
+  journal = {Language c},
+  pages   = {2010--2011},
+  year    = {2011}
+}
+
+@article{Cheshire05ZeroConf,
+  author  = {Cheshire, S. and Aboba, Bernard},
+  year    = {2005},
+  month   = {01},
+  pages   = {},
+  title   = {Dynamic Configuration of IPv4 Link-Local Addresses},
+  journal = {IETF Internet Draft}
+}
+
+@article{gaySubtypingSessionTypes2005,
+  title    = {Subtyping for session types in the pi calculus},
+  volume   = {42},
+  issn     = {0001-5903, 1432-0525},
+  zurl      = {http://link.springer.com/10.1007/s00236-005-0177-z},
+  doi      = {10.1007/s00236-005-0177-z},
+  abstract = {Extending the pi calculus with the session types proposed by Honda et al. allows high-level speciﬁcations of structured patterns of communication, such as client-server protocols, to be expressed as types and veriﬁed by static typechecking. We deﬁne a notion of subtyping for session types, which allows protocol speciﬁcations to be extended in order to describe richer behaviour; for example, an implemented server can be reﬁned without invalidating type-correctness of an overall system. We formalize the syntax, operational semantics and typing rules of an extended pi calculus, prove that typability guarantees absence of run-time communication errors, and show that the typing rules can be transformed into a practical typechecking algorithm.},
+  language = {en},
+  number   = {2-3},
+  zurldate  = {2024-02-21},
+  journal  = {Acta Informatica},
+  author   = {Gay, Simon and Hole, Malcolm},
+  month    = nov,
+  year     = {2005},
+  pages    = {191--225}
+}
+
+@inproceedings{Xi99popl,
+  author    = {Hongwei Xi and Frank Pfenning},
+  title     = {Dependent Types in Practical Programming},
+  editor    = {A. Aiken},
+  pages     = {214--227},
+  booktitle = {Conference Record of the 26th Symposium on Principles of
+               Programming Languages (POPL 1999)},
+  year      = 1999,
+  publisher = {ACM Press},
+  month     = jan,
+  address   = {San Antonio, Texas, USA}
+}
+
+@inproceedings{AmanC22,
+  author    = {Bogdan Aman and
+               Gabriel Ciobanu},
+  editor    = {Agata Ciabattoni and
+               Elaine Pimentel and
+               Ruy J. G. B. de Queiroz},
+  title     = {Interval Probability for Sessions Types},
+  booktitle = {Logic, Language, Information, and Computation - 28th International
+               Workshop, WoLLIC 2022, Ia{\c{s}}i, Romania, September 20-23, 2022,
+               Proceedings},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {13468},
+  pages     = {123--140},
+  publisher = {Springer},
+  year      = {2022},
+  zurl       = {https://doi.org/10.1007/978-3-031-15298-6\_8},
+  doi       = {10.1007/978-3-031-15298-6\_8}
+}
+
+@inproceedings{BzurloFSTT21,
+  author    = {Bartolo Bzurl{\`o}, Christian
+               and Francalanza, Adrian
+               and Scalas, Alceste
+               and Trubiani, Catia
+               and Tuosto, Emilio},
+  editor    = {Damiani, Ferruccio
+               and Dardha, Ornela},
+  title     = {Towards Probabilistic Session-Type Monitoring},
+  booktitle = {Coordination Models and Languages},
+  year      = {2021},
+  publisher = {Springer International Publishing},
+  address   = {Cham},
+  pages     = {106--120},
+  isbn      = {978-3-030-78142-2}
+}
+
+
+@article{BartelsSdV2004,
+  title    = {A hierarchy of probabilistic system types},
+  journal  = {Theoretical Computer Science},
+  volume   = {327},
+  number   = {1},
+  pages    = {3-22},
+  year     = {2004},
+  note     = {Selected Papers of CMCS '03},
+  issn     = {0304-3975},
+  doi      = {https://doi.org/10.1016/j.tcs.2004.07.019},
+  zurl      = {https://www.sciencedirect.com/science/article/pii/S0304397504004414},
+  author   = {Falk Bartels and Ana Sokolova and Erik {de Vink}},
+  keywords = {Probabilistic transition systems, Probabilistic bisimulation, Coalgebra, Bisimulation, Cocongruence, Preservation and reflection of bisimulation}
+}
+
+@inproceedings{LarsenS89,
+  author    = {Kim G. Larsen and
+               Arne Skou},
+  title     = {Bisimulation Through Probabilistic Testing},
+  booktitle = {Conference Record of the Sixteenth Annual {ACM} Symposium on Principles
+               of Programming Languages, Austin, Texas, USA, January 11-13, 1989},
+  pages     = {344--352},
+  publisher = {{ACM} Press},
+  year      = {1989},
+  zurl       = {https://doi.org/10.1145/75277.75307},
+  doi       = {10.1145/75277.75307}
+}
+
+@inproceedings{JouS90,
+  author    = {Chi{-}Chang Jou and
+               Scott A. Smolka},
+  editor    = {Jos C. M. Baeten and
+               Jan Willem Klop},
+  title     = {Equivalences, Congruences, and Complete Axiomatizations for Probabilistic
+               Processes},
+  booktitle = {{CONCUR} '90, Theories of Concurrency: Unification and Extension,
+               Amsterdam, The Netherlands, August 27-30, 1990, Proceedings},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {458},
+  pages     = {367--383},
+  publisher = {Springer},
+  year      = {1990},
+  zurl       = {https://doi.org/10.1007/BFb0039071},
+  doi       = {10.1007/BFB0039071}
+}
+
+@inproceedings{BloomM89,
+  author    = {Bard Bloom and
+               Albert R. Meyer},
+  editor    = {Albert R. Meyer and
+               Michael A. Taitslin},
+  title     = {A Remark on Bisimulation Between Probabilistic Processes},
+  booktitle = {Logic at Botik '89, Symposium on Logical Foundations of Computer Science,
+               Pereslav-Zalessky, USSR, July 3-8, 1989, Proceedings},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {363},
+  pages     = {26--40},
+  publisher = {Springer},
+  year      = {1989},
+  zurl       = {https://doi.org/10.1007/3-540-51237-3\_4},
+  doi       = {10.1007/3-540-51237-3\_4}
+}
+
+@inproceedings{PradalierP06,
+  author    = {Sylvain Pradalier and
+               Catuscia Palamidessi},
+  editor    = {Alessandra Di Pierro and
+               Herbert Wiklicky},
+  title     = {Expressiveness of Probabilistic pi},
+  booktitle = {Proceedings of the 4th International Workshop on Quantitative Aspects
+               of Programming Languages, {QAPL} 2006, Vienna, Austria, April 1-2,
+               2006},
+  series    = {Electronic Notes in Theoretical Computer Science},
+  volume    = {164},
+  number    = {3},
+  pages     = {119--136},
+  publisher = {Elsevier},
+  year      = {2006},
+  zurl       = {https://doi.org/10.1016/j.entcs.2006.07.015},
+  doi       = {10.1016/J.ENTCS.2006.07.015}
+}
+
+
+@article{GlabbeekSS95,
+  author    = {Rob J. van Glabbeek and
+               Scott A. Smolka and
+               Bernhard Steffen},
+  title     = {Reactive, Generative and Stratified Models of Probabilistic Processes},
+  journal   = {Inf. Comput.},
+  volume    = {121},
+  number    = {1},
+  pages     = {59--80},
+  year      = {1995},
+  zurl       = {https://doi.org/10.1006/inco.1995.1123},
+  doi       = {10.1006/INCO.1995.1123},
+  timestamp = {Fri, 12 Feb 2021 22:16:14 +0100},
+  bibzurl    = {https://dblp.org/rec/journals/iandc/GlabbeekSS95.bib},
+  bibsource = {dblp computer science bibliography, https://dblp.org}
+}
+
+@inproceedings{DArgenioHK99,
+  author    = {Pedro R. D'Argenio and
+               Holger Hermanns and
+               Joost{-}Pieter Katoen},
+  editor    = {Christel Baier and
+               Michael Huth and
+               Marta Z. Kwiatkowska and
+               Mark Ryan},
+  title     = {On Generative Parallel Composition},
+  booktitle = {First International Workshop on Probabilistic Methods in Verification,
+               {PROBMIV} 1998, Indianapolis, Indiana, USA, June 19-20, 1998},
+  series    = {Electronic Notes in Theoretical Computer Science},
+  volume    = {22},
+  pages     = {30--54},
+  publisher = {Elsevier},
+  year      = {1998},
+  zurl       = {https://doi.org/10.1016/S1571-0661(05)80596-1},
+  doi       = {10.1016/S1571-0661(05)80596-1}
+}
+
+@inproceedings{DalLagoG22,
+  author    = {Dal Lago, Ugo and
+               Giusti, Giulia},
+  editor    = {Bartek Klin and
+               Slawomir Lasota and
+               Anca Muscholl},
+  title     = {On Session Typing, Probabilistic Polynomial Time, and Cryptographic
+               Experiments},
+  booktitle = {33rd International Conference on Concurrency Theory, {CONCUR} 2022,
+               September 12-16, 2022, Warsaw, Poland},
+  series    = {LIPIcs},
+  volume    = {243},
+  pages     = {37:1--37:18},
+  publisher = {Schloss Dagstuhl - Leibniz-Zentrum f{\"{u}}r Informatik},
+  year      = {2022},
+  zurl       = {https://doi.org/10.4230/LIPIcs.CONCUR.2022.37},
+  doi       = {10.4230/LIPICS.CONCUR.2022.37}
+}
+
+@inproceedings{InversoMPTT20,
+  author    = {Omar Inverso and
+               Hern{\'{a}}n C. Melgratti and
+               Luca Padovani and
+               Catia Trubiani and
+               Emilio Tuosto},
+  editor    = {Igor Konnov and
+               Laura Kov{\'{a}}cs},
+  title     = {Probabilistic Analysis of Binary Sessions},
+  booktitle = {31st International Conference on Concurrency Theory, {CONCUR} 2020,
+               September 1-4, 2020, Vienna, Austria (Virtual Conference)},
+  series    = {LIPIcs},
+  volume    = {171},
+  pages     = {14:1--14:21},
+  publisher = {Schloss Dagstuhl - Leibniz-Zentrum f{\"{u}}r Informatik},
+  year      = {2020},
+  zurl       = {https://doi.org/10.4230/LIPIcs.CONCUR.2020.14},
+  doi       = {10.4230/LIPICS.CONCUR.2020.14}
+}
+
+@inproceedings{BartheFGSSB14,
+  author    = {Gilles Barthe and
+               C{\'{e}}dric Fournet and
+               Benjamin Gr{\'{e}}goire and
+               Pierre{-}Yves Strub and
+               Nikhil Swamy and
+               Santiago Zanella B{\'{e}}guelin},
+  editor    = {Suresh Jagannathan and
+               Peter Sewell},
+  title     = {Probabilistic relational verification for cryptographic implementations},
+  booktitle = {The 41st Annual {ACM} {SIGPLAN-SIGACT} Symposium on Principles of
+               Programming Languages, {POPL} '14, San Diego, CA, USA, January 20-21,
+               2014},
+  pages     = {193--206},
+  publisher = {{ACM}},
+  year      = {2014},
+  zurl       = {https://doi.org/10.1145/2535838.2535847},
+  doi       = {10.1145/2535838.2535847}
+}
+
+@inproceedings{BartheGAHRS15,
+  author    = {Gilles Barthe and
+               Marco Gaboardi and
+               Emilio Jes{\'{u}}s Gallego Arias and
+               Justin Hsu and
+               Aaron Roth and
+               Pierre{-}Yves Strub},
+  editor    = {Sriram K. Rajamani and
+               David Walker},
+  title     = {Higher-Order Approximate Relational Refinement Types for Mechanism
+               Design and Differential Privacy},
+  booktitle = {Proceedings of the 42nd Annual {ACM} {SIGPLAN-SIGACT} Symposium on
+               Principles of Programming Languages, {POPL} 2015, Mumbai, India, January
+               15-17, 2015},
+  pages     = {55--68},
+  publisher = {{ACM}},
+  year      = {2015},
+  zurl       = {https://doi.org/10.1145/2676726.2677000},
+  doi       = {10.1145/2676726.2677000}
+}
+
+@article{VasilenkoVB22,
+  author  = {Elizaveta Vasilenko and
+             Niki Vazou and
+             Gilles Barthe},
+  title   = {Safe couplings: coupled refinement types},
+  journal = {Proc. {ACM} Program. Lang.},
+  volume  = {6},
+  number  = {{ICFP}},
+  pages   = {596--624},
+  year    = {2022},
+  zurl     = {https://doi.org/10.1145/3547643},
+  doi     = {10.1145/3547643}
+}
+
+@inproceedings{GrimmMFHMPRRSB18,
+  author    = {Niklas Grimm and
+               Kenji Maillard and
+               C{\'{e}}dric Fournet and
+               Catalin Hritcu and
+               Matteo Maffei and
+               Jonathan Protzenko and
+               Tahina Ramananandro and
+               Aseem Rastogi and
+               Nikhil Swamy and
+               Santiago Zanella B{\'{e}}guelin},
+  editor    = {June Andronick and
+               Amy P. Felty},
+  title     = {A monadic framework for relational verification: applied to information
+               security, program equivalence, and optimizations},
+  booktitle = {Proceedings of the 7th {ACM} {SIGPLAN} International Conference on
+               Certified Programs and Proofs, {CPP} 2018, Los Angeles, CA, USA, January
+               8-9, 2018},
+  pages     = {130--145},
+  publisher = {{ACM}},
+  year      = {2018},
+  zurl       = {https://doi.org/10.1145/3167090},
+  doi       = {10.1145/3167090}
+}
+=======
+@article{Borgstrom16,
+  author     = {Borgstr\"{o}m, Johannes and Dal Lago, Ugo and Gordon, Andrew D. and Szymczak, Marcin},
+  title      = {A lambda-calculus foundation for universal probabilistic programming},
+  year       = {2016},
+  issue_date = {September 2016},
+  publisher  = {Association for Computing Machinery},
+  address    = {New York, NY, USA},
+  volume     = {51},
+  number     = {9},
+  issn       = {0362-1340},
+  zurl        = {https://doi.org/10.1145/3022670.2951942},
+  doi        = {10.1145/3022670.2951942},
+  abstract   = {We develop the operational semantics of an untyped probabilistic λ-calculus with continuous distributions, and both hard and soft constraints,as a foundation for universal probabilistic programming languages such as Church, Anglican, and Venture. Our first contribution is to adapt the classic operational semantics of&nbsp;λ-calculus to a continuous setting via creating a measure space on terms and defining step-indexed approximations. We prove equivalence of big-step and small-step formulations of this distribution-based semantics. To move closer to inference techniques, we also define the sampling-based semantics of a term as a function from a trace of random samples to a value. We show that the distribution induced by integration over the space of traces equals the distribution-based semantics. Our second contribution is to formalize the implementation technique of trace Markov chain Monte Carlo (MCMC) for our calculus and to show its correctness. A key step is defining sufficient conditions for the distribution induced by trace MCMC to converge to the distribution-based semantics. To the best of our knowledge, this is the first rigorous correctness proof for trace MCMC for a higher-order functional language, or for a language with soft constraints.},
+  journal    = {SIGPLAN Not.},
+  month      = {sep},
+  pages      = {33–46},
+  numpages   = {14},
+  keywords   = {Probabilistic Programming, Operational Semantics, Machine Learning, MCMC, Lambda-calculus}
+}
+
+@article{kozen81,
+  title    = {Semantics of probabilistic programs},
+  journal  = {Journal of Computer and System Sciences},
+  volume   = {22},
+  number   = {3},
+  pages    = {328-350},
+  year     = {1981},
+  issn     = {0022-0000},
+  doi      = {https://doi.org/10.1016/0022-0000(81)90036-2},
+  zurl      = {https://www.sciencedirect.com/science/article/pii/0022000081900362},
+  author   = {Dexter Kozen},
+  abstract = {This paper presents two complementary but equivalent semantics for a high level probabilistic programming language. One of these interprets programs as partial measurable functions on a measurable space. The other interprets programs as continuous linear operators on a Banach space of measures. It is shown how the ordered domains of Scott and others are embedded naturally into these spaces. We use the semantics to prove a general result about probabilistic programs, namely, that a program's behavior is completely determined by its action on fixed inputs.}
+}
+
+@article{cervesato2006,
+  title     = {Relating {State}-{Based} and {Process}-{Based} {Concurrency} through {Linear} {Logic}},
+  volume    = {165},
+  copyright = {https://www.elsevier.com/tdm/userlicense/1.0/},
+  issn      = {15710661},
+  zurl       = {https://linkinghub.elsevier.com/retrieve/pii/S1571066106005202},
+  doi       = {10.1016/j.entcs.2006.05.043},
+  abstract  = {This paper has the purpose of reviewing some of the established relationships between logic and concurrency, and of exploring new ones. Concurrent and distributed systems are notoriously hard to get right. Therefore, following an approach that has proved highly beneﬁcial for sequential programs, much eﬀort has been invested in tracing the foundations of concurrency in logic. The starting points of such investigations have been various idealized languages of concurrent and distributed programming, in particular the well-established state-transformation model inspired to Petri nets and multiset rewriting, and the proliﬁc process-based models such as the π-calculus and other process algebras. In nearly all cases, the target of these investigations has been linear logic, a formal language that supports a view of formulas as consumable resources. In the ﬁrst part of this paper, we review some of these interpretations of concurrent languages into linear logic.},
+  language  = {en},
+  zurldate   = {2024-07-05},
+  journal   = {Electronic Notes in Theoretical Computer Science},
+  author    = {Cervesato, Iliano and Scedrov, Andre},
+  month     = nov,
+  year      = {2006},
+  pages     = {145--176}
+}
+
+@article{downenCoRecursion2023,
+  title      = {Classical (co)recursion: {Mechanics}},
+  volume     = {33},
+  issn       = {0956-7968, 1469-7653},
+  shorttitle = {Classical (co)recursion},
+  zurl        = {https://www.cambridge.org/core/product/identifier/S0956796822000168/type/journal_article},
+  doi        = {10.1017/S0956796822000168},
+  abstract   = {Recursion is a mature, well-understood topic in the theory and practice of programming. Yet its dual, corecursion is underappreciated and still seen as exotic. We aim to put them both on equal footing by giving a foundation for primitive corecursion based on computation, giving a terminating calculus analogous to the original computational foundation of recursion. We show how the implementation details in an abstract machine strengthens their connection, syntactically deriving corecursion from recursion via logical duality. We also observe the impact of evaluation strategy on the computational complexity of primitive (co)recursive combinators: call-by-name allows for more efﬁcient recursion, but call-by-value allows for more efﬁcient corecursion.},
+  language   = {en},
+  zurldate    = {2024-07-06},
+  journal    = {Journal of Functional Programming},
+  author     = {Downen, Paul and Ariola, Zena M.},
+  year       = {2023},
+  pages      = {e4}
+}
+
+
+@incollection{barbosaCvc52022,
+  address    = {Cham},
+  title      = {cvc5: {A} {Versatile} and {Industrial}-{Strength} {SMT} {Solver}},
+  volume     = {13243},
+  isbn       = {978-3-030-99523-2 978-3-030-99524-9},
+  shorttitle = {cvc5},
+  zurl        = {https://link.springer.com/10.1007/978-3-030-99524-9_24},
+  abstract   = {Abstract
+                
+                cvc5
+                is the latest SMT solver in the cooperating validity checker series and builds on the successful code base of CVC4. This paper serves as a comprehensive system description of
+                cvc5
+                ’s architectural design and highlights the major features and components introduced since CVC4  1.8. We evaluate
+                cvc5
+                ’s performance on all benchmarks in SMT-LIB and provide a comparison against CVC4 and Z3.},
+  language   = {en},
+  zurldate    = {2024-07-09},
+  booktitle  = {Tools and {Algorithms} for the {Construction} and {Analysis} of {Systems}},
+  publisher  = {Springer International Publishing},
+  author     = {Barbosa, Haniel and Barrett, Clark and Brain, Martin and Kremer, Gereon and Lachnitt, Hanna and Mann, Makai and Mohamed, Abdalrhman and Mohamed, Mudathir and Niemetz, Aina and Nötzli, Andres and Ozdemir, Alex and Preiner, Mathias and Reynolds, Andrew and Sheng, Ying and Tinelli, Cesare and Zohar, Yoni},
+  editor     = {Fisman, Dana and Rosu, Grigore},
+  year       = {2022},
+  doi        = {10.1007/978-3-030-99524-9_24},
+  note       = {Series Title: Lecture Notes in Computer Science},
+  pages      = {415--442}
+}
+
+@article{herman1990,
+  title     = {Probabilistic self-stabilization},
+  author    = {Herman, Ted},
+  journal   = {Information Processing Letters},
+  volume    = {35},
+  number    = {2},
+  pages     = {63--67},
+  year      = {1990},
+  publisher = {Elsevier}
+}
+
+@article{itai1990,
+  title     = {Symmetry breaking in distributed networks},
+  author    = {Itai, Alon and Rodeh, Michael},
+  journal   = {Information and Computation},
+  volume    = {88},
+  number    = {1},
+  pages     = {60--87},
+  year      = {1990},
+  publisher = {Elsevier}
+}
+
+@inproceedings{lehmann1981,
+  title     = {On the advantages of free choice: A symmetric and fully distributed solution to the dining philosophers problem},
+  author    = {Lehmann, Daniel and Rabin, Michael O},
+  booktitle = {Proceedings of the 8th ACM SIGPLAN-SIGACT symposium on Principles of programming languages},
+  pages     = {133--138},
+  year      = {1981}
+}
+
+@inproceedings{lynch1994,
+  title     = {Proving time bounds for randomized distributed algorithms},
+  author    = {Lynch, Nancy and Saias, Isaac and Segala, Roberto},
+  booktitle = {Proceedings of the thirteenth annual ACM symposium on Principles of distributed computing},
+  pages     = {314--323},
+  year      = {1994}
+}
+
+@article{aspnes1990,
+  title     = {Fast randomized consensus using shared memory},
+  author    = {Aspnes, James and Herlihy, Maurice},
+  journal   = {Journal of algorithms},
+  volume    = {11},
+  number    = {3},
+  pages     = {441--461},
+  year      = {1990},
+  publisher = {Elsevier}
+}
+
+@article{reiter1999anonymous,
+  title     = {Anonymous web transactions with crowds},
+  author    = {Reiter, Michael K and Rubin, Aviel D},
+  journal   = {Communications of the ACM},
+  volume    = {42},
+  number    = {2},
+  pages     = {32--48},
+  year      = {1999},
+  publisher = {ACM New York, NY, USA}
+}
+
+@article{bohnenkamp2002cost,
+  title     = {Cost-optimisation of the IPv4 zeroconf protocol},
+  author    = {Bohnenkamp, Henrik and Hermanss, H and Zhang, M and Vaandrager, Frits},
+  year      = {2002},
+  publisher = {Utrecht: PROGRESS/STW}
+}
+
+@inproceedings{Goubault07PLAS,
+  author    = {Goubault-Larrecq, Jean
+               and Palamidessi, Catuscia
+               and Troina, Angelo},
+  editor    = {Shao, Zhong},
+  title     = {A Probabilistic Applied Pi--Calculus},
+  booktitle = {Programming Languages and Systems},
+  year      = {2007},
+  publisher = {Springer Berlin Heidelberg},
+  address   = {Berlin, Heidelberg},
+  pages     = {175--190},
+  abstract  = {We propose an extension of the Applied Pi--calculus by introducing nondeterministic and probabilistic choice operators. The semantics of the resulting model, in which probability and nondeterminism are combined, is given by Segala's Probabilistic Automata driven by schedulers which resolve the nondeterministic choice among the probability distributions over target states. Notions of static and observational equivalence are given for the enriched calculus. In order to model the possible interaction of a process with its surrounding environment a labeled semantics is given together with a notion of weak bisimulation which is shown to coincide with the observational equivalence. Finally, we prove that results in the probabilistic framework are preserved in a purely nondeterministic setting.},
+  isbn      = {978-3-540-76637-7}
+}
+
+@inproceedings{Herescu00FOSSACS,
+  author    = {Herescu, Oltea Mihaela
+               and Palamidessi, Catuscia},
+  editor    = {Tiuryn, Jerzy},
+  title     = {Probabilistic Asynchronous $\pi$-Calculus},
+  booktitle = {Foundations of Software Science and Computation Structures},
+  year      = {2000},
+  publisher = {Springer Berlin Heidelberg},
+  address   = {Berlin, Heidelberg},
+  pages     = {146--160},
+  abstract  = {We propose an extension of the asynchronous $\pi$-calculus with a notion of random choice. We define an operational semantics which distinguishes between probabilistic choice, made internally by the process, and nondeterministic choice, made externally by an adversary scheduler. This distinction will allow us to reason about the probabilistic correctness of algorithms under certain schedulers. We show that in this language we can solve the electoral problem, which was proved not possible in the asynchronous $\pi$-calculus. Finally, we show an implementation of the probabilistic asynchronous $\pi$-calculus in a Java-like language.},
+  isbn      = {978-3-540-46432-7}
+}
+
+@inproceedings{Horne19FSCD,
+  author    = {Horne, Ross},
+  title     = {{The Sub-Additives: A Proof Theory for Probabilistic Choice extending Linear Logic}},
+  booktitle = {4th International Conference on Formal Structures for Computation and Deduction (FSCD 2019)},
+  pages     = {23:1--23:16},
+  series    = {Leibniz International Proceedings in Informatics (LIPIcs)},
+  isbn      = {978-3-95977-107-8},
+  issn      = {1868-8969},
+  year      = {2019},
+  volume    = {131},
+  editor    = {Geuvers, Herman},
+  publisher = {Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik},
+  address   = {Dagstuhl, Germany},
+  zurl       = {https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSCD.2019.23},
+  urn       = {urn:nbn:de:0030-drops-105300},
+  doi       = {10.4230/LIPIcs.FSCD.2019.23},
+  annote    = {Keywords: calculus of structures, probabilistic choice, probabilistic refinement}
+}
+
+@inproceedings{Kwiatkowska11CAV,
+  author    = {Kwiatkowska, Marta
+               and Norman, Gethin
+               and Parker, David},
+  editor    = {Gopalakrishnan, Ganesh
+               and Qadeer, Shaz},
+  title     = {PRISM 4.0: Verification of Probabilistic Real-Time Systems},
+  booktitle = {Computer Aided Verification},
+  year      = {2011},
+  publisher = {Springer Berlin Heidelberg},
+  address   = {Berlin, Heidelberg},
+  pages     = {585--591},
+  abstract  = {This paper describes a major new release of the PRISM probabilistic model checker, adding, in particular, quantitative verification of (priced) probabilistic timed automata. These model systems exhibiting probabilistic, nondeterministic and real-time characteristics. In many application domains, all three aspects are essential; this includes, for example, embedded controllers in automotive or avionic systems, wireless communication protocols such as Bluetooth or Zigbee, and randomised security protocols. PRISM, which is open-source, also contains several new components that are of independent use. These include: an extensible toolkit for building, verifying and refining abstractions of probabilistic models; an explicit-state probabilistic model checking library; a discrete-event simulation engine for statistical model checking; support for generation of optimal adversaries/strategies; and a benchmark suite.},
+  isbn      = {978-3-642-22110-1}
+}
+
+@inbook{Norman04VOSS,
+  author    = {Norman, Gethin},
+  editor    = {Baier, Christel
+               and Haverkort, Boudewijn R.
+               and Hermanns, Holger
+               and Katoen, Joost-Pieter
+               and Siegle, Markus},
+  title     = {Analysing Randomized Distributed Algorithms },
+  booktitle = {Validation of Stochastic Systems: A Guide to Current Research},
+  year      = {2004},
+  publisher = {Springer Berlin Heidelberg},
+  address   = {Berlin, Heidelberg},
+  pages     = {384--418},
+  abstract  = {Randomization is of paramount importance in practical applications and randomized algorithms are used widely, for example in co-ordinating distributed computer networks, message routing and cache management. The appeal of randomized algorithms is their simplicity and elegance. However, this comes at a cost: the analysis of such systems become very complex, particularly in the context of distributed computation. This arises through the interplay between probability and nondeterminism. To prove a randomized distributed algorithm correct one usually involves two levels: classical, assertion-based reasoning, and a probabilistic analysis based on a suitable probability space on computations. In this paper we describe a number of approaches which allows us to verify the correctness of randomized distributed algorithms.},
+  isbn      = {978-3-540-24611-4},
+  doi       = {10.1007/978-3-540-24611-4_11},
+  zurl       = {https://doi.org/10.1007/978-3-540-24611-4_11}
+}
+
+@article{Kwiatkowska07IC,
+  title    = {Symbolic model checking for probabilistic timed automata},
+  journal  = {Information and Computation},
+  volume   = {205},
+  number   = {7},
+  pages    = {1027 - 1077},
+  year     = {2007},
+  issn     = {0890-5401},
+  doi      = {https://doi.org/10.1016/j.ic.2007.01.004},
+  zurl      = {http://www.sciencedirect.com/science/article/pii/S0890540107000077},
+  author   = {Marta Kwiatkowska and Gethin Norman and Jeremy Sproston and Fuzhi Wang},
+  abstract = {Probabilistic timed automata are timed automata extended with discrete probability distributions, and can be used to model timed randomised protocols or fault-tolerant systems. We present symbolic model-checking algorithms for probabilistic timed automata to verify both qualitative temporal logic properties, corresponding to satisfaction with probability 0 or 1, and quantitative properties, corresponding to satisfaction with arbitrary probability. The algorithms operate on zones, which represent sets of valuations of the probabilistic timed automaton’s clocks. Our method considers only those system behaviours which guarantee the divergence of time with probability 1. The paper presents a symbolic framework for the verification of probabilistic timed automata against the probabilistic, timed temporal logic PTCTL. We also report on a prototype implementation of the algorithms using Difference Bound Matrices, and present the results of its application to the CSMA/CD and FireWire root contention protocol case studies.}
+}
+
+@inbook{Kwiatkowska07SFM,
+  author    = {Kwiatkowska, Marta
+               and Norman, Gethin
+               and Parker, David},
+  editor    = {Bernardo, Marco
+               and Hillston, Jane},
+  title     = {Stochastic Model Checking},
+  booktitle = {Formal Methods for Performance Evaluation: 7th International School on Formal Methods for the Design of Computer, Communication, and Software Systems, SFM 2007, Bertinoro, Italy, May 28-June 2, 2007, Advanced Lectures},
+  year      = {2007},
+  publisher = {Springer Berlin Heidelberg},
+  address   = {Berlin, Heidelberg},
+  pages     = {220--270},
+  abstract  = {This tutorial presents an overview of model checking for both discrete and continuous-time Markov chains (DTMCs and CTMCs). Model checking algorithms are given for verifying DTMCs and CTMCs against specifications written in probabilistic extensions of temporal logic, including quantitative properties with rewards. Example properties include the probability that a fault occurs and the expected number of faults in a given time period. We also describe the practical application of stochastic model checking with the probabilistic model checker PRISM by outlining the main features supported by PRISM and three real-world case studies: a probabilistic security protocol, dynamic power management and a biological pathway.},
+  isbn      = {978-3-540-72522-0},
+  doi       = {10.1007/978-3-540-72522-0_6},
+  zurl       = {https://doi.org/10.1007/978-3-540-72522-0_6}
+}
+
+@inbook{Forejt11SFM,
+  author    = {Forejt, Vojt{\v{e}}ch
+               and Kwiatkowska, Marta
+               and Norman, Gethin
+               and Parker, David},
+  editor    = {Bernardo, Marco
+               and Issarny, Val{\'e}rie},
+  title     = {Automated Verification Techniques for Probabilistic Systems},
+  booktitle = {Formal Methods for Eternal Networked Software Systems: 11th International School on Formal Methods for the Design of Computer, Communication and Software Systems, SFM 2011, Bertinoro, Italy, June 13-18, 2011. Advanced Lectures},
+  year      = {2011},
+  publisher = {Springer Berlin Heidelberg},
+  address   = {Berlin, Heidelberg},
+  pages     = {53--113},
+  abstract  = {This tutorial provides an introduction to probabilistic model checking, a technique for automatically verifying quantitative properties of probabilistic systems. We focus on Markov decision processes (MDPs), which model both stochastic and nondeterministic behaviour. We describe methods to analyse a wide range of their properties, including specifications in the temporal logics PCTL and LTL, probabilistic safety properties and cost- or reward-based measures. We also discuss multi-objective probabilistic model checking, used to analyse trade-offs between several different quantitative properties. Applications of the techniques in this tutorial include performance and dependability analysis of networked systems, communication protocols and randomised distributed algorithms. Since such systems often comprise several components operating in parallel, we also cover techniques for compositional modelling and verification of multi-component probabilistic systems. Finally, we describe three large case studies which illustrate practical applications of the various methods discussed in the tutorial.},
+  isbn      = {978-3-642-21455-4},
+  doi       = {10.1007/978-3-642-21455-4_3},
+  zurl       = {https://doi.org/10.1007/978-3-642-21455-4_3}
+}
+
+@inproceedings{Norman07QEST,
+  author    = {G. {Norman} and C. {Palamidessi} and D. {Parker} and P. {Wu}},
+  booktitle = {Fourth International Conference on the Quantitative Evaluation of Systems (QEST 2007)},
+  title     = {Model checking the probabilistic pi-calculus},
+  year      = {2007},
+  volume    = {},
+  number    = {},
+  pages     = {169-178}
+}
+
+  @inproceedings{Bertrand19CONCUR,
+  author    = {Nathalie Bertrand and Igor Konnov and Marijana Lazic and Josef Widder},
+  title     = {{Verification of Randomized Consensus Algorithms Under Round-Rigid Adversaries}},
+  booktitle = {30th International Conference on Concurrency Theory (CONCUR 2019)},
+  pages     = {33:1--33:15},
+  series    = {Leibniz International Proceedings in Informatics (LIPIcs)},
+  isbn      = {978-3-95977-121-4},
+  issn      = {1868-8969},
+  year      = {2019},
+  volume    = {140},
+  editor    = {Wan Fokkink and Rob van Glabbeek},
+  publisher = {Schloss Dagstuhl--Leibniz-Zentrum fuer Informatik},
+  address   = {Dagstuhl, Germany},
+  zurl       = {http://drops.dagstuhl.de/opus/volltexte/2019/10935},
+  urn       = {urn:nbn:de:0030-drops-109358},
+  doi       = {10.4230/LIPIcs.CONCUR.2019.33},
+  annote    = {Keywords: threshold automata, counter systems, parameterized verification, randomized distributed algorithms, Byzantine faults}
+}
+
+@inproceedings{Dehnert17CAV,
+  author    = {Dehnert, Christian
+               and Junges, Sebastian
+               and Katoen, Joost-Pieter
+               and Volk, Matthias},
+  editor    = {Majumdar, Rupak
+               and Kun{\v{c}}ak, Viktor},
+  title     = {A Storm is Coming: A Modern Probabilistic Model Checker},
+  booktitle = {Computer Aided Verification},
+  year      = {2017},
+  publisher = {Springer International Publishing},
+  address   = {Cham},
+  pages     = {592--600},
+  abstract  = {We launch the new probabilistic model checker Storm. It features the analysis of discrete- and continuous-time variants of both Markov chains and MDPs. It supports the Prism and JANI modeling languages, probabilistic programs, dynamic fault trees and generalized stochastic Petri nets. It has a modular set-up in which solvers and symbolic engines can easily be exchanged. It offers a Python API for rapid prototyping by encapsulating Storm's fast and scalable algorithms. Experiments on a variety of benchmarks show its competitive performance.},
+  isbn      = {978-3-319-63390-9}
+}
+
+@inproceedings{Kozen83STOC,
+author = {Kozen, Dexter},
+title = {A probabilistic PDL},
+year = {1983},
+isbn = {0897910990},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+zurl = {https://doi.org/10.1145/800061.808758},
+doi = {10.1145/800061.808758},
+abstract = {In this paper we give a probabilistic analog PPDL of Propositional Dynamic Logic. We prove a small model property and give a polynomial space decision procedure for formulas involving well-structured programs. We also give a deductive calculus and illustrate its use by calculating the expected running time of a simple random walk program.},
+booktitle = {Proceedings of the Fifteenth Annual ACM Symposium on Theory of Computing},
+pages = {291–297},
+numpages = {7},
+series = {STOC '83}
+}
+
+@book{McIverBook,
+author = {McIver, Annabelle and Morgan, Carroll},
+title = {Abstraction, Refinement And Proof For Probabilistic Systems (Monographs in Computer Science)},
+year = {2004},
+isbn = {0387401156},
+publisher = {SpringerVerlag}
+}
+
+@article{Morgan96TOPLAS,
+author = {Morgan, Carroll and McIver, Annabelle and Seidel, Karen},
+title = {Probabilistic predicate transformers},
+year = {1996},
+issue_date = {May 1996},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {18},
+number = {3},
+issn = {0164-0925},
+zurl = {https://doi.org/10.1145/229542.229547},
+doi = {10.1145/229542.229547},
+journal = {ACM Trans. Program. Lang. Syst.},
+month = {may},
+pages = {325–353},
+numpages = {29},
+keywords = {Galois connection, nondeterminism, predicate transformers, probability, program derivation, refinement, weakest preconditions}
+}
+
+@InProceedings{Audebaud06,
+author="Audebaud, Philippe
+and Paulin-Mohring, Christine",
+editor="Uustalu, Tarmo",
+title="Proofs of Randomized Algorithms in Coq",
+booktitle="Mathematics of Program Construction",
+year="2006",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="49--68",
+isbn="978-3-540-35632-5"
+}
+
+@article{Sato19POPL,
+author = {Sato, Tetsuya and Aguirre, Alejandro and Barthe, Gilles and Gaboardi, Marco and Garg, Deepak and Hsu, Justin},
+title = {Formal verification of higher-order probabilistic programs: reasoning about approximation, convergence, Bayesian inference, and optimization},
+year = {2019},
+issue_date = {January 2019},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {3},
+number = {POPL},
+zurl = {https://doi.org/10.1145/3290351},
+doi = {10.1145/3290351},
+journal = {Proc. ACM Program. Lang.},
+month = {jan},
+articleno = {38},
+numpages = {30},
+keywords = {relational type systems, probabilistic programming, formal reasoning}
+}
+
+@article{bayonet,
+  title={Bayonet: probabilistic inference for networks},
+  author={Gehr, Timon and Misailovic, Sasa and Tsankov, Petar and Vanbever, Laurent and Wiesmann, Pascal and Vechev, Martin},
+  journal={ACM SIGPLAN Notices},
+  volume={53},
+  number={4},
+  pages={586--602},
+  year={2018},
+  publisher={ACM New York, NY, USA}
+}
+
+@inproceedings{ProbNetKAT,
+  title={Probabilistic netkat},
+  author={Foster, Nate and Kozen, Dexter and Mamouras, Konstantinos and Reitblatt, Mark and Silva, Alexandra},
+  booktitle={European Symposium on Programming},
+  pages={282--309},
+  year={2016},
+  organization={Springer}
+}
+
+@inproceedings{smolka2019scalable,
+  title={{Scalable Verification of Probabilistic Networks}},
+  author={Smolka, Steffen and Kumar, Praveen and Kahn, David M and Foster, Nate and Hsu, Justin and Kozen, Dexter and Silva, Alexandra},
+  booktitle={Proceedings of the 40th ACM SIGPLAN Conference on Programming Language Design and Implementation},
+  pages={190--203},
+  year={2019}
+}
+
+@article{Tassarotti19POPL,
+author = {Tassarotti, Joseph and Harper, Robert},
+title = {A separation logic for concurrent randomized programs},
+year = {2019},
+issue_date = {January 2019},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {3},
+number = {POPL},
+zurl = {https://doi.org/10.1145/3290377},
+doi = {10.1145/3290377},
+abstract = {We present Polaris, a concurrent separation logic with support for probabilistic reasoning. As part of our logic, we extend the idea of coupling, which underlies recent work on probabilistic relational logics, to the setting of programs with both probabilistic and non-deterministic choice. To demonstrate Polaris, we verify a variant of a randomized concurrent counter algorithm and a two-level concurrent skip list. All of our results have been mechanized in Coq.},
+journal = {Proc. ACM Program. Lang.},
+month = {jan},
+articleno = {64},
+numpages = {30},
+keywords = {concurrency, probability, separation logic}
+}
+
+@inproceedings{CAV:DJK17,
+	author = {Dehnert, Christian and Junges, Sebastian and Katoen, Joost-Pieter and Volk, Matthias},
+	booktitle = cav,
+	date-added = {2022-02-12 22:37:57 +0800},
+	date-modified = {2022-02-12 22:39:12 +0800},
+	doi = {10.1007/978-3-319-63390-9_31},
+	series = {CAV'17},
+	title = {{A Storm is Coming: A Modern Probabilistic Model Checker}},
+	year = {2017},
+	bdsk-zurl-1 = {https://doi.org/10.1007/978-3-319-63390-9_31}}
+
+@article{Das23POPL,
+author = {Das, Ankush and Wang, Di and Hoffmann, Jan},
+title = {Probabilistic Resource-Aware Session Types},
+year = {2023},
+issue_date = {January 2023},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {7},
+number = {POPL},
+zurl = {https://doi.org/10.1145/3571259},
+doi = {10.1145/3571259},
+journal = {Proc. ACM Program. Lang.},
+month = {jan},
+articleno = {66},
+numpages = {32},
+keywords = {Nested Multiverse Semantics, Probabilistic Concurrency, Resource Analysis, Session Types}
+}
+
+@article{Li95SEIR,
+title = {Global stability for the SEIR model in epidemiology},
+journal = {Mathematical Biosciences},
+volume = {125},
+number = {2},
+pages = {155-164},
+year = {1995},
+issn = {0025-5564},
+doi = {https://doi.org/10.1016/0025-5564(95)92756-5},
+zurl = {https://www.sciencedirect.com/science/article/pii/0025556495927565},
+author = {Michael Y. Li and James S. Muldowney},
+abstract = {The SEIR model with nonlinear incidence rates in epidemiology is studied. Global stability of the endemic equilibrium is proved using a general criterion for the orbital stability of periodic orbits associated with higher-dimensional nonlinear autonomous systems as well as the theory of competitive systems of differential equations.}
+}
+
+@article{Kermack27SIR,
+ ISSN = {09501207},
+ zurl = {http://www.jstor.org/stable/94815},
+ author = {W. O. Kermack and A. G. McKendrick},
+ journal = {Proceedings of the Royal Society of London. Series A, Containing Papers of a Mathematical and Physical Character},
+ number = {772},
+ pages = {700--721},
+ publisher = {The Royal Society},
+ title = {A Contribution to the Mathematical Theory of Epidemics},
+ zurldate = {2024-07-25},
+ volume = {115},
+ year = {1927}
+}
+
+@article{Das18ICFP,
+author = {Das, Ankush and Hoffmann, Jan and Pfenning, Frank},
+title = {Parallel complexity analysis with temporal session types},
+year = {2018},
+issue_date = {September 2018},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {2},
+number = {ICFP},
+zurl = {https://doi.org/10.1145/3236786},
+doi = {10.1145/3236786},
+journal = {Proc. ACM Program. Lang.},
+month = {jul},
+articleno = {91},
+numpages = {30},
+keywords = {Concurrency, Linear logic, Resource analysis, Session Types}
+}
+
+@inproceedings{Das18LICS,
+author = {Das, Ankush and Hoffmann, Jan and Pfenning, Frank},
+title = {Work Analysis with Resource-Aware Session Types},
+year = {2018},
+isbn = {9781450355834},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+zurl = {https://doi.org/10.1145/3209108.3209146},
+doi = {10.1145/3209108.3209146},
+booktitle = {Proceedings of the 33rd Annual ACM/IEEE Symposium on Logic in Computer Science},
+pages = {305–314},
+numpages = {10},
+keywords = {Resource analysis, Session types, Type systems},
+location = {Oxford, United Kingdom},
+series = {LICS '18}
+}
+
+@inproceedings{Jost03POPL,
+  author    = {Martin Hofmann and
+               Steffen Jost},
+  title     = {{Static Prediction of Heap Space Usage for First-Order Functional
+               Programs}},
+  booktitle = {{30th Symposium on Principles of Programming Languages (POPL'03)}},
+  year      = {2003},
+  pages     = {185-197},
+  bibsource = {DBLP, http://dblp.uni-trier.de}
+}
+
+@inproceedings{Hoffmann17POPL,
+author = {Hoffmann, Jan and Das, Ankush and Weng, Shu-Chun},
+title = {Towards Automatic Resource Bound Analysis for OCaml},
+year = {2017},
+isbn = {9781450346603},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+zurl = {https://doi.org/10.1145/3009837.3009842},
+doi = {10.1145/3009837.3009842},
+booktitle = {Proceedings of the 44th ACM SIGPLAN Symposium on Principles of Programming Languages},
+pages = {359–373},
+numpages = {15},
+keywords = {Static Analysis, Type Inference, Type Systems, Amortized Analysis, LP Solving, Resource Bound Analysis},
+location = {Paris, France},
+series = {POPL 2017}
+}
+
+@inproceedings{Hoffmann15ESOP,
+ author = {Hoffmann, Jan and Shao, Zhong},
+ title = {Automatic Static Cost Analysis for Parallel Programs},
+ booktitle = {Proceedings of the 24th European Symposium on Programming on Programming Languages and Systems - Volume 9032},
+ year = {2015},
+ isbn = {978-3-662-46668-1},
+ pages = {132--157},
+ numpages = {26},
+ zurl = {http://dx.doi.org/10.1007/978-3-662-46669-8_6},
+ doi = {10.1007/978-3-662-46669-8_6},
+ acmid = {2769449},
+ publisher = {Springer-Verlag New York, Inc.},
+ address = {New York, NY, USA},
+ keywords = {Amortized Analysis, Functional Programming, Resource Consumption, Static Analysis},
+} 
+
+@InProceedings{Barthe18ESOP,
+author="Barthe, Gilles
+and Espitau, Thomas
+and Gaboardi, Marco
+and Gr{\'e}goire, Benjamin
+and Hsu, Justin
+and Strub, Pierre-Yves",
+editor="Ahmed, Amal",
+title="An Assertion-Based Program Logic for Probabilistic Programs",
+booktitle="Programming Languages and Systems",
+year="2018",
+publisher="Springer International Publishing",
+address="Cham",
+pages="117--144",
+isbn="978-3-319-89884-1"
+}
+
+@InProceedings{Aguirre18ESOP,
+author="Aguirre, Alejandro
+and Barthe, Gilles
+and Birkedal, Lars
+and Bizjak, Ale{\v{s}}
+and Gaboardi, Marco
+and Garg, Deepak",
+editor="Ahmed, Amal",
+title="Relational Reasoning for Markov Chains in a Probabilistic Guarded Lambda Calculus",
+booktitle="Programming Languages and Systems",
+year="2018",
+publisher="Springer International Publishing",
+address="Cham",
+pages="214--241",
+abstract="We extend the simply-typed guarded {\$}{\$}{\backslash}lambda {\$}{\$}$\lambda$-calculus with discrete probabilities and endow it with a program logic for reasoning about relational properties of guarded probabilistic computations. This provides a framework for programming and reasoning about infinite stochastic processes like Markov chains. We demonstrate the logic sound by interpreting its judgements in the topos of trees and by using probabilistic couplings for the semantics of relational assertions over distributions on discrete types.",
+isbn="978-3-319-89884-1"
+}
+
+@INPROCEEDINGS{Amorim19LICS,
+  author={de Amorim, Arthur Azevedo and Gaboardi, Marco and Hsu, Justin and Katsumata, Shin-ya},
+  booktitle={2019 34th Annual ACM/IEEE Symposium on Logic in Computer Science (LICS)}, 
+  title={Probabilistic Relational Reasoning via Metrics}, 
+  year={2019},
+  volume={},
+  number={},
+  pages={1-19},
+  keywords={Extraterrestrial measurements;Sensitivity;Differential privacy;Probabilistic logic;Databases;Semantics},
+  doi={10.1109/LICS.2019.8785715}}
+
+@article{Rajani21POPL,
+author = {Rajani, Vineet and Gaboardi, Marco and Garg, Deepak and Hoffmann, Jan},
+title = {A unifying type-theory for higher-order (amortized) cost analysis},
+year = {2021},
+issue_date = {January 2021},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {5},
+number = {POPL},
+zurl = {https://doi.org/10.1145/3434308},
+doi = {10.1145/3434308},
+abstract = {This paper presents λ-amor, a new type-theoretic framework for amortized cost analysis of higher-order functional programs and shows that existing type systems for cost analysis can be embedded in it. λ-amor introduces a new modal type for representing potentials – costs that have been accounted for, but not yet incurred, which are central to amortized analysis. Additionally, λ-amor relies on standard type-theoretic concepts like affineness, refinement types and an indexed cost monad. λ-amor is proved sound using a rather simple logical relation. We embed two existing type systems for cost analysis in λ-amor showing that, despite its simplicity, λ-amor can simulate cost analysis for different evaluation strategies (call-by-name and call-by-value), in different styles (effect-based and coeffect-based), and with or without amortization. One of the embeddings also implies that λ-amor is relatively complete for all terminating PCF programs.},
+journal = {Proc. ACM Program. Lang.},
+month = {jan},
+articleno = {27},
+numpages = {28},
+keywords = {amortized cost analysis, relative completeness, type theory}
+}
+
+@article{Qu19ICFP,
+author = {Qu, Weihao and Gaboardi, Marco and Garg, Deepak},
+title = {Relational cost analysis for functional-imperative programs},
+year = {2019},
+issue_date = {August 2019},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {3},
+number = {ICFP},
+zurl = {https://doi.org/10.1145/3341696},
+doi = {10.1145/3341696},
+abstract = {Relational cost analysis aims at formally establishing bounds on the difference in the evaluation costs of two programs. As a particular case, one can also use relational cost analysis to establish bounds on the difference in the evaluation cost of the same program on two different inputs. One way to perform relational cost analysis is to use a relational type-and-effect system that supports reasoning about relations between two executions of two programs.  Building on this basic idea, we present a type-and-effect system, called ARel, for reasoning about the relative cost of array-manipulating, higher-order functional-imperative programs. The key ingredient of our approach is a new lightweight type refinement discipline that we use to track relations (differences) between two mutable arrays. This discipline combined with Hoare-style triples built into the types allows us to express and establish precise relative costs of several interesting programs which imperatively update their data. We have implemented ARel using ideas from bidirectional type checking.},
+journal = {Proc. ACM Program. Lang.},
+month = {jul},
+articleno = {92},
+numpages = {29},
+keywords = {refinement types, relational type systems, type-and-effect systems}
+}
+
+@inproceedings{Cicek17POPL,
+author = {\c{C}i\c{c}ek, Ezgi and Barthe, Gilles and Gaboardi, Marco and Garg, Deepak and Hoffmann, Jan},
+title = {Relational cost analysis},
+year = {2017},
+isbn = {9781450346603},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+zurl = {https://doi.org/10.1145/3009837.3009858},
+doi = {10.1145/3009837.3009858},
+abstract = {Establishing quantitative bounds on the execution cost of programs is essential in many areas of computer science such as complexity analysis, compiler optimizations, security and privacy. Techniques based on program analysis, type systems and abstract interpretation are well-studied, but methods for analyzing how the execution costs of two programs compare to each other have not received attention. Naively combining the worst and best case execution costs of the two programs does not work well in many cases because such analysis forgets the similarities between the programs or the inputs. In this work, we propose a relational cost analysis technique that is capable of establishing precise bounds on the difference in the execution cost of two programs by making use of relational properties of programs and inputs. We develop , a refinement type and effect system for a higher-order functional language with recursion and subtyping. The key novelty of our technique is the combination of relational refinements with two modes of typing-relational typing for reasoning about similar computations/inputs and unary typing for reasoning about unrelated computations/inputs. This combination allows us to analyze the execution cost difference of two programs more precisely than a naive non-relational approach. We prove our type system sound using a semantic model based on step-indexed unary and binary logical relations accounting for non-relational and relational reasoning principles with their respective costs. We demonstrate the precision and generality of our technique through examples.},
+booktitle = {Proceedings of the 44th ACM SIGPLAN Symposium on Principles of Programming Languages},
+pages = {316–329},
+numpages = {14},
+keywords = {type and effect systems, complexity analysis, Relational reasoning},
+location = {Paris, France},
+series = {POPL '17}
+}
+
+@article{Radicek18POPL,
+author = {Radi\v{c}ek, Ivan and Barthe, Gilles and Gaboardi, Marco and Garg, Deepak and Zuleger, Florian},
+title = {Monadic refinements for relational cost analysis},
+year = {2017},
+issue_date = {January 2018},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {2},
+number = {POPL},
+zurl = {https://doi.org/10.1145/3158124},
+doi = {10.1145/3158124},
+abstract = {Formal frameworks for cost analysis of programs have been widely studied in the unary setting and, to a limited extent, in the relational setting. However, many of these frameworks focus only on the cost aspect, largely side-lining functional properties that are often a prerequisite for cost analysis, thus leaving many interesting programs out of their purview. In this paper, we show that elegant, simple, expressive proof systems combining cost analysis and functional properties can be built by combining already known ingredients: higher-order refinements and cost monads. Specifically, we derive two syntax-directed proof systems, UC and RC, for unary and relational cost analysis, by adding a cost monad to a (syntax-directed) logic of higher-order programs. We study the metatheory of the systems, show that several nontrivial examples can be verified in them, and prove that existing frameworks for cost analysis (RelCost and RAML) can be embedded in them.},
+journal = {Proc. ACM Program. Lang.},
+month = {dec},
+articleno = {36},
+numpages = {32},
+keywords = {Cost analysis, higher-order logic, monads, refinement types, relational verification}
+}
+  
+@InProceedings{Toninho13esop,
+  author =       {Bernardo Toninho and Lu{\'\i}s Caires and Frank Pfenning},
+  title =        {Higher-Order Processes, Functions, and Sessions: A Monadic Integration},
+  booktitle = {Proceedings of the European Symposium on Programming (ESOP'13)},
+  pages =     {350--369},
+  year =      2013,
+  editor =    {M.Felleisen and P.Gardner},
+  address =   {Rome, Italy},
+  month =     mar,
+  publisher = {Springer LNCS 7792},
+  zurlpdf =    {http://www.cs.cmu.edu/~fp/papers/papers/esop13a.pdf}
+}
+
+@InProceedings{Pfenning15fossacs,
+  author =       {Frank Pfenning and Dennis Griffith},
+  title =        {Polarized Substructural Session Types},
+  booktitle = {Proceedings of the 18th International Conference
+                  on Foundations of Software Science and Computation Structures (FoSSaCS 2015)},
+  year =      {2015},
+  editor =    {A. Pitts},
+  pages =     {3--22},
+  month =     apr,
+  address =   {London, England},
+  publisher = {Springer LNCS 9034},
+  note =      {Invited talk}
+}
+
+@misc{Lindgren12RFC,
+    series =    {Request for Comments},
+    number =    6693,
+    howpublished =  {RFC 6693},
+    publisher = {RFC Editor},
+    doi =       {10.17487/RFC6693},
+    zurl =       {https://www.rfc-editor.org/info/rfc6693},
+    author =    {Anders Lindgren and avri doria and Elwyn B. Davies and Samo Grasic},
+    title =     {{Probabilistic Routing Protocol for Intermittently Connected Networks}},
+    pagetotal = 113,
+    year =      2012,
+    month =     aug,
+}
+
+@INPROCEEDINGS{Sok13HPCC,
+  author={Sok, Phearin and Tan, Seryvuth and Kim, Keecheon},
+  booktitle={2013 IEEE 10th International Conference on High Performance Computing and Communications & 2013 IEEE International Conference on Embedded and Ubiquitous Computing}, 
+  title={PRoPHET Routing Protocol Based on Neighbor Node Distance Using a Community Mobility Model in Delay Tolerant Networks}, 
+  year={2013},
+  volume={},
+  number={},
+  pages={1233-1240},
+  keywords={Delays;Routing;Routing protocols;Probabilistic logic;Equations;Delay Tolerant Network (DTN);Probabilistic Routing Protocol using History of Encounters and Transitivity (PRoPHET);Delivery Predictability (DP);Two-Ray Ground Reflection Model},
+  doi={10.1109/HPCC.and.EUC.2013.175}}
+
+@ARTICLE{Chen17WC,
+  author={Chen, Shih-Ying and Huang, Ting-Feng and Lin, Kate Ching-Ju and Hong, Y.-W. Peter and Sabharwal, Ashutosh},
+  journal={IEEE Transactions on Wireless Communications}, 
+  title={Probabilistic Medium Access Control for Full-Duplex Networks With Half-Duplex Clients}, 
+  year={2017},
+  volume={16},
+  number={4},
+  pages={2627-2640},
+  keywords={Downlink;Uplink;Throughput;Interference;Probabilistic logic;Media Access Protocol;IEEE 802.11 Standard;Full-duplex;multiple access;wireless networks},
+  doi={10.1109/TWC.2017.2669992}}
+
+@Article{Numpy,
+ title         = {Array programming with {NumPy}},
+ author        = {Charles R. Harris and K. Jarrod Millman and St{\'{e}}fan J.
+                 van der Walt and Ralf Gommers and Pauli Virtanen and David
+                 Cournapeau and Eric Wieser and Julian Taylor and Sebastian
+                 Berg and Nathaniel J. Smith and Robert Kern and Matti Picus
+                 and Stephan Hoyer and Marten H. van Kerkwijk and Matthew
+                 Brett and Allan Haldane and Jaime Fern{\'{a}}ndez del
+                 R{\'{i}}o and Mark Wiebe and Pearu Peterson and Pierre
+                 G{\'{e}}rard-Marchant and Kevin Sheppard and Tyler Reddy and
+                 Warren Weckesser and Hameer Abbasi and Christoph Gohlke and
+                 Travis E. Oliphant},
+ year          = {2020},
+ month         = sep,
+ journal       = {Nature},
+ volume        = {585},
+ number        = {7825},
+ pages         = {357--362},
+ doi           = {10.1038/s41586-020-2649-2},
+ publisher     = {Springer Science and Business Media {LLC}},
+ zurl           = {https://doi.org/10.1038/s41586-020-2649-2}
+}
+
+@InProceedings{mckinney-proc-scipy-2010,
+  author    = { {W}es {M}c{K}inney },
+  title     = { {D}ata {S}tructures for {S}tatistical {C}omputing in {P}ython },
+  booktitle = { {P}roceedings of the 9th {P}ython in {S}cience {C}onference },
+  pages     = { 56 - 61 },
+  year      = { 2010 },
+  editor    = { {S}t\'efan van der {W}alt and {J}arrod {M}illman },
+  doi       = { 10.25080/Majora-92bf1922-00a }
+}
+
+@Article{EpiModel,
+  title = {{EpiModel}: An {R} Package for Mathematical Modeling of Infectious Disease over Networks},
+  author = {Samuel M. Jenness and Steven M. Goodreau and Martina Morris},
+  journal = {Journal of Statistical Software},
+  year = {2018},
+  volume = {84},
+  number = {8},
+  pages = {1--47},
+  doi = {10.18637/jss.v084.i08},
+  keywords = {mathematical model, infectious disease, epidemiology, networks, R},
+}
+
+
+@inproceedings{AnyLogic13,
+title = "An agent-based simulation of a Tuberculosis epidemic: Understanding the timing of transmission",
+author = "Parastu Kasaie and Dowdy, {David W.} and {David Kelton}, W.",
+year = "2013",
+doi = "10.1109/WSC.2013.6721599",
+language = "English (US)",
+isbn = "9781479939503",
+series = "Proceedings of the 2013 Winter Simulation Conference - Simulation: Making Decisions in a Complex World, WSC 2013",
+pages = "2227--2238",
+booktitle = "Proceedings of the 2013 Winter Simulation Conference - Simulation",
+note = "2013 43rd Winter Simulation Conference - Simulation: Making Decisions in a Complex World, WSC 2013 ; Conference date: 08-12-2013 Through 11-12-2013",
+}
+
+@article{Marcoline22Madonna,
+author = {Marcoline, Frank V. and Furth, John and Nayak, Smita and Grabe, Michael and Macey, Robert I.},
+title = {Berkeley Madonna Version 10–A simulation package for solving mathematical models},
+journal = {CPT: Pharmacometrics \& Systems Pharmacology},
+volume = {11},
+number = {3},
+pages = {290-301},
+doi = {https://doi.org/10.1002/psp4.12757},
+zurl = {https://ascpt.onlinelibrary.wiley.com/doi/abs/10.1002/psp4.12757},
+eprint = {https://ascpt.onlinelibrary.wiley.com/doi/pdf/10.1002/psp4.12757},
+year = {2022}
+}
+
+@misc{Wilensky99,
+  added-at = {2017-03-16T11:50:55.000+0100},
+  author = {Wilensky, Uri},
+  bibzurl = {https://www.bibsonomy.org/bibtex/2f438575a69a47a8ef2d615781970d553/krevelen},
+  interhash = {605b6b5c9e21b6953f8cf3f5336d20f8},
+  intrahash = {f438575a69a47a8ef2d615781970d553},
+  keywords = {imported thesis},
+  note = {\zurl{http://ccl.northwestern.edu/netlogo/}},
+  owner = {Rick},
+  timestamp = {2017-03-16T11:54:14.000+0100},
+  title = {{NetLogo}},
+  zurl = {http://ccl.northwestern.edu/netlogo/},
+  year = 1999
+}
+
+@software{Vensim,
+  author = {{Ventana Systems, Inc. }},
+  title = {Vensim},
+  zurl = {https://vensim.com/},
+  version = {10.2.1},
+  date = {July 2024},
+}
+
+@article{Brent74JACM,
+author = {Brent, Richard P.},
+title = {The Parallel Evaluation of General Arithmetic Expressions},
+year = {1974},
+issue_date = {April 1974},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {21},
+number = {2},
+issn = {0004-5411},
+zurl = {https://doi.org/10.1145/321812.321815},
+doi = {10.1145/321812.321815},
+journal = {J. ACM},
+month = {apr},
+pages = {201–206},
+numpages = {6}
+}
+
+@article{Tarjan85,
+author = {Tarjan, Robert Endre},
+title = {Amortized Computational Complexity},
+journal = {SIAM Journal on Algebraic Discrete Methods},
+volume = {6},
+number = {2},
+pages = {306-318},
+year = {1985},
+doi = {10.1137/0606031},
+zurl = {https://doi.org/10.1137/0606031},
+eprint = {https://doi.org/10.1137/0606031}
+}
+
+@InProceedings{Das17TACAS,
+author="Das, Ankush
+and Hoffmann, Jan",
+editor="Legay, Axel
+and Margaria, Tiziana",
+title="ML for ML: Learning Cost Semantics by Experiment",
+booktitle="Tools and Algorithms for the Construction and Analysis of Systems",
+year="2017",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="190--207",
+isbn="978-3-662-54577-5"
+}
+
+@Inbook{Doder20Cham,
+author="Doder, Dragan
+and Perovi{\'{c}}, Aleksandar",
+editor="Ognjanovi{\'{c}}, Zoran",
+title="Probabilistic Temporal Logics",
+bookTitle="Probabilistic Extensions of Various Logical Systems",
+year="2020",
+publisher="Springer International Publishing",
+address="Cham",
+pages="71--108",
+isbn="978-3-030-52954-3",
+doi="10.1007/978-3-030-52954-3_3",
+zurl="https://doi.org/10.1007/978-3-030-52954-3_3"
+}
+
+@inproceedings{DeSalvo16IJCAI,
+author = {De Salvo Braz, Rodrigo and O'Reilly, Ciaran and Gogate, Vibhav and Dechter, Rina},
+title = {Probabilistic inference modulo theories},
+year = {2016},
+isbn = {9781577357704},
+publisher = {AAAI Press},
+abstract = {We present SGDPLL(  T ), an algorithm that solves (among many other problems) probabilistic inference modulo theories, that is, inference problems over probabilistic models defined via a logic theory provided as a parameter (currently, propositional, equalities on discrete sorts, and inequalities, more specifically difference arithmetic, on bounded integers). While many solutions to probabilistic inference over logic representations have been proposed, SGDPLL(  T ) is simultaneously (1) lifted, (2) exact and (3) modulo theories, that is, parameterized by a background logic theory. This offers a foundation for extending it to rich logic languages such as data structures and relational data. By lifted, we mean algorithms with constant complexity in the domain size (the number of values that variables can take). We also detail a solver for summations with difference arithmetic and show experimental results from a scenario in which SGDPLL(  T ) is much faster than a state-of-the-art probabilistic solver.},
+booktitle = {Proceedings of the Twenty-Fifth International Joint Conference on Artificial Intelligence},
+pages = {3591–3599},
+numpages = {9},
+location = {New York, New York, USA},
+series = {IJCAI'16}
+}
+
+@INPROCEEDINGS{Jia23ASE,
+  author={Jia, Fuqi and Han, Rui and Ma, Xutong and Cui, Baoquan and Liu, Minghao and Huang, Pei and Ma, Feifei and Zhang, Jian},
+  booktitle={2023 38th IEEE/ACM International Conference on Automated Software Engineering (ASE)}, 
+  title={PSMT: Satisfiability Modulo Theories Meets Probability Distribution}, 
+  year={2023},
+  volume={},
+  number={},
+  pages={1756-1760},
+  keywords={Visualization;Software algorithms;Market research;Probability distribution;Test pattern generators;Software engineering;Satisfiability Modulo Theories;Model Constructing Satisfiability;Probability Distribution},
+  doi={10.1109/ASE56229.2023.00183}}
+
+@Inbook{Barthe14FOSAD,
+author="Barthe, Gilles
+and Dupressoir, Fran{\c{c}}ois
+and Gr{\'e}goire, Benjamin
+and Kunz, C{\'e}sar
+and Schmidt, Benedikt
+and Strub, Pierre-Yves",
+editor="Aldini, Alessandro
+and Lopez, Javier
+and Martinelli, Fabio",
+title="EasyCrypt: A Tutorial",
+bookTitle="Foundations of Security Analysis and Design VII: FOSAD 2012/2013 Tutorial Lectures",
+year="2014",
+publisher="Springer International Publishing",
+address="Cham",
+pages="146--166",
+abstract="Cryptography plays a key role in the security of modern communication and computer infrastructures; therefore, it is of paramount importance to design cryptographic systems that yield strong security guarantees. To achieve this goal, cryptographic systems are supported by security proofs that establish an upper bound for the probability that a resource-constrained adversary is able to break the cryptographic system. In most cases, security proofs are reductionist, i.e. they construct from an (arbitrary but computationally bounded) adversary that would break the security of the cryptographic construction with some reasonable probability another computationally bounded adversary that would break a hardness assumption with reasonable probability. This approach, known as provable security, is in principle able to deliver rigorous and detailed mathematical proofs. However, new cryptographic designs (and consequently their security analyses) are increasingly complex, and there is a growing emphasis on shifting from algorithmic descriptions to implementation-level descriptions that account for implementation details, recommendations from standards when they exist, and possibly side-channels. As a consequence, cryptographic proofs are becoming increasingly error-prone and difficult to check. One promising solution to address these concerns is to develop machine-checked frameworks that support the construction and automated verification of cryptographic systems. Although many such frameworks exist for the symbolic model of cryptography, comparatively little work has been done to develop machine-checked frameworks to reason directly in the computational model commonly used by cryptographers",
+isbn="978-3-319-10082-1",
+doi="10.1007/978-3-319-10082-1_6",
+zurl="https://doi.org/10.1007/978-3-319-10082-1_6"
+}
+
+@inproceedings{WooldridgeADH07,
+  author       = {Michael J. Wooldridge and
+                  Thomas {\AA}gotnes and
+                  Paul E. Dunne and
+                  Wiebe van der Hoek},
+  title        = {Logic for Automated Mechanism Design - {A} Progress Report},
+  booktitle    = {Proceedings of the Twenty-Second {AAAI} Conference on Artificial Intelligence,
+                  July 22-26, 2007, Vancouver, British Columbia, Canada},
+  pages        = {9--17},
+  publisher    = {{AAAI} Press},
+  year         = {2007},
+  zurl          = {http://www.aaai.org/Library/AAAI/2007/aaai07-002.php},
+ }
+
+@inproceedings{ChatterjeeHP07,
+  author       = {Krishnendu Chatterjee and
+                  Thomas A. Henzinger and
+                  Nir Piterman},
+  editor       = {Lu{\'{\i}}s Caires and
+                  Vasco Thudichum Vasconcelos},
+  title        = {Strategy Logic},
+  booktitle    = {{CONCUR} 2007 - Concurrency Theory, 18th International Conference,
+                  {CONCUR} 2007, Lisbon, Portugal, September 3-8, 2007, Proceedings},
+  series       = {Lecture Notes in Computer Science},
+  volume       = {4703},
+  pages        = {59--73},
+  publisher    = {Springer},
+  year         = {2007},
+  zurl          = {https://doi.org/10.1007/978-3-540-74407-8\_5},
+  doi          = {10.1007/978-3-540-74407-8\_5},
+ }
+
+@inproceedings{Mittelmann22,
+  author       = {Munyque Mittelmann},
+  editor       = {Luca Geatti and
+                  Guido Sciavicco and
+                  Alessandro Umbrico},
+  title        = {Formally Reasoning about Strategies in Mechanisms},
+  booktitle    = {Short Paper Proceedings of the 4th Workshop on Artificial Intelligence
+                  and Formal Verification, Logic, Automata, and Synthesis hosted by
+                  the 21st International Conference of the Italian Association for Artificial
+                  Intelligence (AIxIA 2022), Udine, Italy, November 28, 2022},
+  series       = {{CEUR} Workshop Proceedings},
+  volume       = {3311},
+  pages        = {21--26},
+  publisher    = {CEUR-WS.org},
+  year         = {2022},
+  zurl          = {https://ceur-ws.org/Vol-3311/paper4.pdf},
+ }
+
+@inproceedings{MaubertMMP21,
+  author       = {Bastien Maubert and
+                  Munyque Mittelmann and
+                  Aniello Murano and
+                  Laurent Perrussel},
+  editor       = {Meghyn Bienvenu and
+                  Gerhard Lakemeyer and
+                  Esra Erdem},
+  title        = {Strategic Reasoning in Automated Mechanism Design},
+  booktitle    = {Proceedings of the 18th International Conference on Principles of
+                  Knowledge Representation and Reasoning, {KR} 2021, Online event, November
+                  3-12, 2021},
+  pages        = {487--496},
+  year         = {2021},
+  zurl          = {https://doi.org/10.24963/kr.2021/46},
+  doi          = {10.24963/KR.2021/46},
+ }
+
+@inproceedings{MittelmannMMP23,
+  author       = {Munyque Mittelmann and
+                  Bastien Maubert and
+                  Aniello Murano and
+                  Laurent Perrussel},
+  editor       = {Brian Williams and
+                  Yiling Chen and
+                  Jennifer Neville},
+  title        = {Formal Verification of Bayesian Mechanisms},
+  booktitle    = {Thirty-Seventh {AAAI} Conference on Artificial Intelligence, {AAAI}
+                  2023, Thirty-Fifth Conference on Innovative Applications of Artificial
+                  Intelligence, {IAAI} 2023, Thirteenth Symposium on Educational Advances
+                  in Artificial Intelligence, {EAAI} 2023, Washington, DC, USA, February
+                  7-14, 2023},
+  pages        = {11621--11629},
+  publisher    = {{AAAI} Press},
+  year         = {2023},
+  zurl          = {https://doi.org/10.1609/aaai.v37i10.26373},
+  doi          = {10.1609/AAAI.V37I10.26373},
+}
+
+@inproceedings{MittelmannPB23,
+  author       = {Munyque Mittelmann and
+                  Laurent Perrussel and
+                  Sylvain Bouveret},
+  editor       = {Noa Agmon and
+                  Bo An and
+                  Alessandro Ricci and
+                  William Yeoh},
+  title        = {Representing and Reasoning about Auctions},
+  booktitle    = {Proceedings of the 2023 International Conference on Autonomous Agents
+                  and Multiagent Systems, {AAMAS} 2023, London, United Kingdom, 29 May
+                  2023 - 2 June 2023},
+  pages        = {1388--1390},
+  publisher    = {{ACM}},
+  year         = {2023},
+  zurl          = {https://dl.acm.org/doi/10.5555/3545946.3598788},
+  doi          = {10.5555/3545946.3598788},
+ }
+
+@inproceedings{TadjouddineG07,
+  author       = {Emmanuel M. Tadjouddine and
+                  Frank Guerin},
+  editor       = {Hans{-}Dieter Burkhard and
+                  Gabriela Lindemann and
+                  Rineke Verbrugge and
+                  L{\'{a}}szl{\'{o}} Zsolt Varga},
+  title        = {Verifying Dominant Strategy Equilibria in Auctions},
+  booktitle    = {Multi-Agent Systems and Applications V, 5th International Central
+                  and Eastern European Conference on Multi-Agent Systems, {CEEMAS} 2007,
+                  Leipzig, Germany, September 25-27, 2007, Proceedings},
+  series       = {Lecture Notes in Computer Science},
+  volume       = {4696},
+  pages        = {288--297},
+  publisher    = {Springer},
+  year         = {2007},
+  zurl          = {https://doi.org/10.1007/978-3-540-75254-7\_29},
+  doi          = {10.1007/978-3-540-75254-7\_29},
+ }
+
+@inproceedings{TadjouddineGV08,
+  author       = {Emmanuel M. Tadjouddine and
+                  Frank Guerin and
+                  Wamberto Weber Vasconcelos},
+  editor       = {Lin Padgham and
+                  David C. Parkes and
+                  J{\"{o}}rg P. M{\"{u}}ller and
+                  Simon Parsons},
+  title        = {Abstractions for model-checking game-theoretic properties of auctions},
+  booktitle    = {7th International Joint Conference on Autonomous Agents and Multiagent
+                  Systems {(AAMAS} 2008), Estoril, Portugal, May 12-16, 2008, Volume
+                  3},
+  pages        = {1613--1616},
+  publisher    = {{IFAAMAS}},
+  year         = {2008},
+  zurl          = {https://dl.acm.org/citation.cfm?id=1402938},
+}
+
+@inproceedings{Tadjouddine10,
+  author       = {Emmanuel M. Tadjouddine},
+  title        = {A probabilistic framework for Automated Mechanism Design},
+  booktitle    = {Proceedings of 2010 {IEEE} International Conference on Service Operations
+                  and Logistics, and Informatics, {SOLI} 2010, Qingdao, China, 15-17
+                  July 2010},
+  pages        = {315--320},
+  publisher    = {{IEEE}},
+  year         = {2010},
+  zurl          = {https://doi.org/10.1109/SOLI.2010.5551559},
+  doi          = {10.1109/SOLI.2010.5551559},
+}
+
+@inproceedings{BaiTPG13,
+  author       = {Wei Bai and
+                  Emmanuel M. Tadjouddine and
+                  Terry R. Payne and
+                  Sheng{-}Uei Guan},
+  editor       = {Jos{\'{e}} Luiz Fiadeiro and
+                  Zhiming Liu and
+                  Jinyun Xue},
+  title        = {A Proof-Carrying Code Approach to Certificate Auction Mechanisms},
+  booktitle    = {Formal Aspects of Component Software - 10th International Symposium,
+                  {FACS} 2013, Nanchang, China, October 27-29, 2013, Revised Selected
+                  Papers},
+  series       = {Lecture Notes in Computer Science},
+  volume       = {8348},
+  pages        = {23--40},
+  publisher    = {Springer},
+  year         = {2013},
+  zurl          = {https://doi.org/10.1007/978-3-319-07602-7\_4},
+  doi          = {10.1007/978-3-319-07602-7\_4},
+ }
+
+@inproceedings{ZhangAG24,
+  author       = {Cheng Zhang and
+                  Arthur Azevedo de Amorim and
+                  Marco Gaboardi},
+  editor       = {Karl Bringmann and
+                  Martin Grohe and
+                  Gabriele Puppis and
+                  Ola Svensson},
+  title        = {Domain Reasoning in TopKAT},
+  booktitle    = {51st International Colloquium on Automata, Languages, and Programming,
+                  {ICALP} 2024, July 8-12, 2024, Tallinn, Estonia},
+  series       = {LIPIcs},
+  volume       = {297},
+  pages        = {157:1--157:18},
+  publisher    = {Schloss Dagstuhl - Leibniz-Zentrum f{\"{u}}r Informatik},
+  year         = {2024},
+  zurl          = {https://doi.org/10.4230/LIPIcs.ICALP.2024.157},
+  doi          = {10.4230/LIPICS.ICALP.2024.157},
+ }
+
+@article{LiAER17,
+Author = {Li, Shengwu},
+Title = {Obviously Strategy-Proof Mechanisms},
+Journal = {American Economic Review},
+Volume = {107},
+Number = {11},
+Year = {2017},
+Month = {November},
+Pages = {3257–87},
+DOI = {10.1257/aer.20160425},
+zurl = {https://www.aeaweb.org/articles?id=10.1257/aer.20160425}}
+
+@inproceedings{BartheGAHRS16,
+  author       = {Gilles Barthe and
+                  Marco Gaboardi and
+                  Emilio Jes{\'{u}}s Gallego Arias and
+                  Justin Hsu and
+                  Aaron Roth and
+                  Pierre{-}Yves Strub},
+  editor       = {Yang Cai and
+                  Adrian Vetta},
+  title        = {Computer-Aided Verification for Mechanism Design},
+  booktitle    = {Web and Internet Economics - 12th International Conference, {WINE}
+                  2016, Montreal, Canada, December 11-14, 2016, Proceedings},
+  series       = {Lecture Notes in Computer Science},
+  volume       = {10123},
+  pages        = {279--293},
+  publisher    = {Springer},
+  year         = {2016},
+  zurl          = {https://doi.org/10.1007/978-3-662-54110-4\_20},
+  doi          = {10.1007/978-3-662-54110-4\_20},
+ }
+
+@inproceedings{CaminatiK0R15,
+  author       = {Marco B. Caminati and
+                  Manfred Kerber and
+                  Christoph Lange and
+                  Colin Rowat},
+  editor       = {Tim Roughgarden and
+                  Michal Feldman and
+                  Michael Schwarz},
+  title        = {Sound Auction Specification and Implementation},
+  booktitle    = {Proceedings of the Sixteenth {ACM} Conference on Economics and Computation,
+                  {EC} '15, Portland, OR, USA, June 15-19, 2015},
+  pages        = {547--564},
+  publisher    = {{ACM}},
+  year         = {2015},
+  zurl          = {https://doi.org/10.1145/2764468.2764511},
+  doi          = {10.1145/2764468.2764511},
+ }
+
+@inproceedings{BartheGHS17,
+  author       = {Gilles Barthe and
+                  Benjamin Gr{\'{e}}goire and
+                  Justin Hsu and
+                  Pierre{-}Yves Strub},
+  editor       = {Giuseppe Castagna and
+                  Andrew D. Gordon},
+  title        = {Coupling proofs are probabilistic product programs},
+  booktitle    = {Proceedings of the 44th {ACM} {SIGPLAN} Symposium on Principles of
+                  Programming Languages, {POPL} 2017, Paris, France, January 18-20,
+                  2017},
+  pages        = {161--174},
+  publisher    = {{ACM}},
+  year         = {2017},
+  zurl          = {https://doi.org/10.1145/3009837.3009896},
+  doi          = {10.1145/3009837.3009896},
+ }
+
+@inproceedings{BartheEGHSS15,
+  author       = {Gilles Barthe and
+                  Thomas Espitau and
+                  Benjamin Gr{\'{e}}goire and
+                  Justin Hsu and
+                  L{\'{e}}o Stefanesco and
+                  Pierre{-}Yves Strub},
+  editor       = {Martin Davis and
+                  Ansgar Fehnker and
+                  Annabelle McIver and
+                  Andrei Voronkov},
+  title        = {Relational Reasoning via Probabilistic Coupling},
+  booktitle    = {Logic for Programming, Artificial Intelligence, and Reasoning - 20th
+                  International Conference, {LPAR-20} 2015, Suva, Fiji, November 24-28,
+                  2015, Proceedings},
+  series       = {Lecture Notes in Computer Science},
+  volume       = {9450},
+  pages        = {387--401},
+  publisher    = {Springer},
+  year         = {2015},
+  zurl          = {https://doi.org/10.1007/978-3-662-48899-7\_27},
+  doi          = {10.1007/978-3-662-48899-7\_27},
+ }
+
+@article{BartheGGHS16,
+  author       = {Gilles Barthe and
+                  Marco Gaboardi and
+                  Benjamin Gr{\'{e}}goire and
+                  Justin Hsu and
+                  Pierre{-}Yves Strub},
+  title        = {Proving Differential Privacy via Probabilistic Couplings},
+  journal      = {CoRR},
+  volume       = {abs/1601.05047},
+  year         = {2016},
+  zurl          = {http://arxiv.org/abs/1601.05047},
+  eprinttype    = {arXiv},
+  eprint       = {1601.05047},
+}
+
+@incollection{Jonsson0L01,
+  author       = {Bengt Jonsson and
+                  Wang Yi and
+                  Kim G. Larsen},
+  editor       = {Jan A. Bergstra and
+                  Alban Ponse and
+                  Scott A. Smolka},
+  title        = {Probabilistic Extensions of Process Algebras},
+  booktitle    = {Handbook of Process Algebra},
+  pages        = {685--710},
+  publisher    = {North-Holland / Elsevier},
+  year         = {2001},
+  zurl          = {https://doi.org/10.1016/b978-044482830-9/50029-1},
+  doi          = {10.1016/B978-044482830-9/50029-1},
+}
+
+
+@article{BalzerDHY23,
+  author       = {Stephanie Balzer and
+                  Farzaneh Derakhshan and
+                  Robert Harper and
+                  Yue Yao},
+  title        = {Logical Relations for Session-Typed Concurrency},
+  journal      = {CoRR},
+  volume       = {abs/2309.00192},
+  year         = {2023},
+  zurl          = {https://doi.org/10.48550/arXiv.2309.00192},
+  doi          = {10.48550/ARXIV.2309.00192},
+  eprinttype    = {arXiv},
+  eprint       = {2309.00192},
+  }
+
+@inproceedings{DerakhshanBJ21,
+  author       = {Farzaneh Derakhshan and
+                  Stephanie Balzer and
+                  Limin Jia},
+  title        = {Session Logical Relations for Noninterference},
+  booktitle    = {36th Annual {ACM/IEEE} Symposium on Logic in Computer Science, {LICS}
+                  2021, Rome, Italy, June 29 - July 2, 2021},
+  pages        = {1--14},
+  publisher    = {{IEEE}},
+  year         = {2021},
+  zurl          = {https://doi.org/10.1109/LICS52264.2021.9470654},
+  doi          = {10.1109/LICS52264.2021.9470654},
+}
+PerezCPT12,CairesPPT13
+@inproceedings{PerezCPT12,
+  author       = {Jorge A. P{\'{e}}rez and
+                  Lu{\'{\i}}s Caires and
+                  Frank Pfenning and
+                  Bernardo Toninho},
+  editor       = {Helmut Seidl},
+  title        = {Linear Logical Relations for Session-Based Concurrency},
+  booktitle    = {Programming Languages and Systems - 21st European Symposium on Programming,
+                  {ESOP} 2012, Held as Part of the European Joint Conferences on Theory
+                  and Practice of Software, {ETAPS} 2012, Tallinn, Estonia, March 24
+                  - April 1, 2012. Proceedings},
+  series       = {Lecture Notes in Computer Science},
+  volume       = {7211},
+  pages        = {539--558},
+  publisher    = {Springer},
+  year         = {2012},
+  zurl          = {https://doi.org/10.1007/978-3-642-28869-2\_27},
+  doi          = {10.1007/978-3-642-28869-2\_27},
+ }
+
+@inproceedings{CairesPPT13,
+  author       = {Lu{\'{\i}}s Caires and
+                  Jorge A. P{\'{e}}rez and
+                  Frank Pfenning and
+                  Bernardo Toninho},
+  editor       = {Matthias Felleisen and
+                  Philippa Gardner},
+  title        = {Behavioral Polymorphism and Parametricity in Session-Based Communication},
+  booktitle    = {Programming Languages and Systems - 22nd European Symposium on Programming,
+                  {ESOP} 2013, Held as Part of the European Joint Conferences on Theory
+                  and Practice of Software, {ETAPS} 2013, Rome, Italy, March 16-24,
+                  2013. Proceedings},
+  series       = {Lecture Notes in Computer Science},
+  volume       = {7792},
+  pages        = {330--349},
+  publisher    = {Springer},
+  year         = {2013},
+  zurl          = {https://doi.org/10.1007/978-3-642-37036-6\_19},
+  doi          = {10.1007/978-3-642-37036-6\_19},
+ }
+
+@inproceedings{AminofKMMR19,
+  author       = {Benjamin Aminof and
+                  Marta Kwiatkowska and
+                  Bastien Maubert and
+                  Aniello Murano and
+                  Sasha Rubin},
+  editor       = {Sarit Kraus},
+  title        = {Probabilistic Strategy Logic},
+  booktitle    = {Proceedings of the Twenty-Eighth International Joint Conference on
+                  Artificial Intelligence, {IJCAI} 2019, Macao, China, August 10-16,
+                  2019},
+  pages        = {32--38},
+  publisher    = {ijcai.org},
+  year         = {2019},
+  zurl          = {https://doi.org/10.24963/ijcai.2019/5},
+  doi          = {10.24963/IJCAI.2019/5},
+ }
+
+@inproceedings{BelardinelliJKM19,
+  author       = {Francesco Belardinelli and
+                  Wojciech Jamroga and
+                  Damian Kurpiewski and
+                  Vadim Malvone and
+                  Aniello Murano},
+  editor       = {Sarit Kraus},
+  title        = {Strategy Logic with Simple Goals: Tractable Reasoning about Strategies},
+  booktitle    = {Proceedings of the Twenty-Eighth International Joint Conference on
+                  Artificial Intelligence, {IJCAI} 2019, Macao, China, August 10-16,
+                  2019},
+  pages        = {88--94},
+  publisher    = {ijcai.org},
+  year         = {2019},
+  zurl          = {https://doi.org/10.24963/ijcai.2019/13},
+  doi          = {10.24963/IJCAI.2019/13},
+}
+
+@article{BerthonMMRV21,
+  author       = {Rapha{\"{e}}l Berthon and
+                  Bastien Maubert and
+                  Aniello Murano and
+                  Sasha Rubin and
+                  Moshe Y. Vardi},
+  title        = {Strategy Logic with Imperfect Information},
+  journal      = {{ACM} Trans. Comput. Log.},
+  volume       = {22},
+  number       = {1},
+  pages        = {5:1--5:51},
+  year         = {2021},
+  zurl          = {https://doi.org/10.1145/3427955},
+  doi          = {10.1145/3427955},
+}
+
+@inproceedings{MittelmannMMP22,
+  author       = {Munyque Mittelmann and
+                  Bastien Maubert and
+                  Aniello Murano and
+                  Laurent Perrussel},
+  editor       = {Luc De Raedt},
+  title        = {Automated Synthesis of Mechanisms},
+  booktitle    = {Proceedings of the Thirty-First International Joint Conference on
+                  Artificial Intelligence, {IJCAI} 2022, Vienna, Austria, 23-29 July
+                  2022},
+  pages        = {426--432},
+  publisher    = {ijcai.org},
+  year         = {2022},
+  zurl          = {https://doi.org/10.24963/ijcai.2022/61},
+  doi          = {10.24963/IJCAI.2022/61},
+}
+
+@book{BorgersKS15,
+    author = {Börgers, Tilman and Krähmer, Daniel and Strausz, Roland},
+    title = "{An Introduction to the Theory of Mechanism Design}",
+    publisher = {Oxford University Press},
+    year = {2015},
+    month = {07},
+    isbn = {9780199734023},
+    doi = {10.1093/acprof:oso/9780199734023.001.0001},
+    zurl = {https://doi.org/10.1093/acprof:oso/9780199734023.001.0001},
+}
+
+
+@article{NisanR01,
+title = {Algorithmic Mechanism Design},
+journal = {Games and Economic Behavior},
+volume = {35},
+number = {1},
+pages = {166-196},
+year = {2001},
+issn = {0899-8256},
+doi = {https://doi.org/10.1006/game.1999.0790},
+zurl = {https://www.sciencedirect.com/science/article/pii/S089982569990790X},
+author = {Noam Nisan and Amir Ronen},
+}
+
+@article{Hartline13,
+zurl = {http://dx.doi.org/10.1561/0400000045},
+year = {2013},
+volume = {8},
+journal = {Foundations and Trends® in Theoretical Computer Science},
+title = {Bayesian Mechanism Design},
+doi = {10.1561/0400000045},
+issn = {1551-305X},
+number = {3},
+pages = {143-263},
+author = {Jason D. Hartline}
+}
+
+@article{Anthes10, author = {Anthes, Gary}, title = {Mechanism design meets computer science}, year = {2010}, issue_date = {August 2010}, publisher = {Association for Computing Machinery}, address = {New York, NY, USA}, volume = {53}, number = {8}, issn = {0001-0782}, zurl = {https://doi.org/10.1145/1787234.1787240}, doi = {10.1145/1787234.1787240}, abstract = {A field emerging from economics is teaming up with computer science to improve auctions, supply chains, and communication protocols.}, journal = {Commun. ACM}, month = aug, pages = {11–13}, numpages = {3} }

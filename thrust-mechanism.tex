@@ -1,0 +1,110 @@
+\vspace{-0.6em}
+\subsection{Thrust 2: Modal and Relational Reasoning for Mechanism Design}
+\label{subsec:mechanism}
+\vspace{-0.3em}
+
+This area's focus is to guarantee that mechanisms satisfy the incentive properties they are designed to satisfy.
+Incentive properties are generally simple to state.  As a simple example, a commonly analyzed property for auctions is \textit{truthfulness}, which guarantees that the best choice for participants in an auction, in order to have the best profit, is to bid the true value they would pay for the item.
+On the other hand, verifying that specific mechanisms, which are complex concurrent systems designed to achieve desired outcomes in economic and social applications, satisfy a given incentive property is complex,  and often even understanding the behavior of these systems is not easy~\cite{LiAER17}.
+Probabilities are fundamental in this setting. For example, in some situations it is impossible to design a truthful deterministic mechanism but it is possible to design a randomized mechanism that is truthful, say in expectation.
+%For this reason, common solution concepts in this area, such as truthful in expectation~\cite{}, Bayesian incentive compatibility~\cite{}, and approximate Nash equilibrium~\cite{}, are probabilistic in nature and can describe incentive properties for sophisticated randomized mechanisms.  
+
+Because of the importance of incentive properties in this area, several works have explored the use of formal verification methods to guarantee that mechanisms satisfy these properties~\cite{WooldridgeADH07,ChatterjeeHP07,TadjouddineG07,TadjouddineGV08,Tadjouddine10,BaiTPG13,BartheGAHRS15,CaminatiK0R15,BartheGAHRS16,MaubertMMP21,Mittelmann22,MittelmannPB23,MittelmannMMP23}. Most of these works are based on verification logics for finite instances of mechanisms and their model checking~\cite{WooldridgeADH07,ChatterjeeHP07,TadjouddineG07,TadjouddineGV08,Tadjouddine10,MaubertMMP21,Mittelmann22,MittelmannPB23,MittelmannMMP23}, some of them formalize specific mechanisms in theorem provers~\cite{BaiTPG13,CaminatiK0R15}, and some of these works by PI Gaboardi consider the expression of these mechanism as utility functions in a functional refinement type system~\cite{BartheGAHRS15,BartheGAHRS16}.
+Instead, we propose viewing mechanisms as general concurrent communication protocols and using session types to reason about their properties. This perspective can bring several benefits, such as supporting general verification, rather than finite instances, and verification of implementations, rather than abstract descriptions of the mechanisms.
+However, using session types to verify incentive properties of mechanisms present several challenges which we will focus on in this thrust.
+
+\vspace{-0.6em}
+\subsubsection{A Language to Describe Mechanisms as Processes}
+\vspace{-0.3em}
+
+Incentive properties in mechanisms are usually expressed in terms of the participants' choices as well as preferences.
+When thinking about mechanisms as communication protocols, we can think about the choices as collected in the transcript of the protocol, since they will be communicated to governing entities or other participants.
+The preferences can then become part of the internal state of the participants.
+For example, when reasoning about truthfulness in an auction, one wants to show that the participant gets the best profit when they send a bid that is equal to the internal evaluation they give to the auctioned item.
+This need for representing the relation between internal state and transcript of the protocol was not considered by previous languages for auctions.
+For example, we can express an auction protocol via a recursive session type in the Nomos language~\cite{Das21CSF} by PI Das and collaborators.
+Since session types are adept at describing protocols, the auction type
+can guarantee several properties: bids are accepted only while the auction is running, collection happens only when the auction has ended, money is
+treated as an asset preventing its duplication or deletion, and even
+the transaction fee incurred by bidders.
+However, it \textit{does not guarantee, or even track}, any incentive property.
+The main issue is that the type does not contain information about the bidder's true evaluation for the item, nor does it contain information about the utility of each participant. We will address this issue by extending the Nomos language to support explicit reasoning about the internal states of participants and their utility. For example, following an approach used by PI Gaboardi in \cite{BartheGAHRS15}, we will integrate explicit functions representing the utility of the different participants:
+\begin{lstlisting}
+    if bid > price then value - price else 0
+\end{lstlisting}
+represents the utility of participants in a fixed price auction.
+If a participant bid is higher than the (fixed) price, then they get the item and are left with the difference between the value they assign to the item and the price they paid.
+Otherwise, they do not get the item and their utility is 0.
+Reasoning about this kind of utility function and the corresponding mechanism is exactly what's needed to guarantee incentive properties. We will integrate this kind of reasoning into a language like Nomos by means of refinement types. 
+
+Another limitation of the Nomos language is that it does not support the description of randomized auctions.
+To address this limitation we will extend it to incorporate PRSTs as
+was described in Section~\ref{sec:background}.
+Using this approach, we will be able to express randomized auctions and extend their reasoning at the type level.
+Session types also naturally provide the ability to run concurrent processes, thus, for example, a randomized auction can run two sub-auctions concurrently and assign participants to each of the sub-auctions randomly, and reason about their truthfulness in expectation. 
+
+
+
+\header{Task 4:}
+\textit{Design a language which is useful in describing (randomized) mechanisms as processes and expressing the utility of participants with probabilistic refinement types.}
+
+\vspace{-0.6em}
+\subsubsection{A Relational Type System for Incentive Properties}
+\label{task:relational-types}
+\vspace{-0.3em}
+
+We expect that a language for describing mechanisms as processes and participants' utilities is a good first step towards verification of incentive properties but it is not sufficient.
+It is important, for verification, to also have a means of reasoning about different situations that incentive properties may refer to.
+For example, in truthful auctions one is interested in the situation where participants bid their true value for an item versus situations where participants bid a different value.
+Several incentive properties can be formulated in this way, relating a potential action of a participant to other potential actions.
+Following this observation, PI Gaboardi and collaborators have formulated several incentive guarantees as relational properties over functional programs and used relational type systems to reason about them~\cite{BartheGAHRS15,BartheGAHRS16}.
+For example, a simple version of truthfulness can be formulated by the following relational type judgment for the utility function we introduced in the previous section:
+\begin{lstlisting}
+    $\m{value}$: $\mb{real}$, $\m{bid}$: {$\m{b}$: $\mb{real}$ | $\m{b_1}$ = $\m{value}$}, $\m{price}$ : {$\m{p}$ : $\mb{real}$ | $\m{p_1 = p_2}$} |- 
+    if bid > price then value - price else 0: {$\m{u}$: $\mb{real}$ | $\m{u_1 \geq u_2}$}
+\end{lstlisting}
+This relational type establishes a relation between two potential runs of the program. It does this by using tags $_1$ and $_2$ to refer to the values of variables in the two runs of the program.  It states that if in the first run, the bid is equal to the value that the participant gives to an item, represented by the relational refinement type assignment $\m{bid}: \{\m{b}: \mb{real} \mid \m{b_1} = \m{value}\}$, and in the second run the bid is arbitrary, represented by the fact that $b_2$ doesn't appear in the previous refinement, then the output (i.e. the utility) in the first run will be greater or equal to the output (the utility) in the second run, this is represented by the relational refinement for the overall program 
+$\{\m{u}: \mb{real} \mid \m{u_1 \geq u_2}\}$. 
+
+This method of reasoning, in a relational way, about incentive properties is quite effective and we believe it would also be advantageous for the session type methodology for several reasons.
+First, it is essentially based on type-checking which is also the essential mechanism behind session types systems.
+Second, it does not require a dedicated specification language and instead relies on the expressivity of the refinement type system.
+Third, it extends naturally to the probabilistic setting through a well-established approach based on probabilistic coupling~\cite{BartheEGHSS15,BartheGGHS16,BartheGHS17}, a formal tool to relate two probabilistic distributions via a distribution on the joint probability space. This approach was first used to reason about equivalence of probabilistic process algebras~\cite{Jonsson0L01}. 
+For these reasons, we will develop a similar kind of relational reasoning specialized to mechanism design for probabilistic session types.
+In the context of functional languages, relational typing corresponds usually to a syntactic representation of a relational interpretation of types, i.e. some form of logical relations.
+While logical relations are a classical tool in the context of functional programs, they are not directly applicable to session types due to their inherent concurrent nature.
+In fact, there is little work on relational interpretations like the ones needed for relational typing of (non-probabilistic) session types~\cite{PerezCPT12,CairesPPT13,DerakhshanBJ21,BalzerDHY23}.
+Starting from the ideas in these works, we will develop a relational typing methodology for session types.
+We expect  to focus such methodology on relational interpretations of refinements session types.
+The natural challenge will be to devise a lightweight way to reason relationally about internal and external choices, without an explosion of verification conditions.
+Once we have a relational typing discipline for refinement session types, we will extend it to refinement probabilistic session types.
+% As mentioned before, a formal tool that we will expect to be useful for this extension is probabilistic coupling, which gives a natural way to build relations between probability distributions, based out of relations on the supports of these distributions.  
+
+\header{Task 5:}
+\textit{Design a relational probabilistic refinement session type system that supports relational reasoning for incentive properties.}
+
+\vspace{-0.6em}
+\subsubsection{Modal Types for Temporal Verification of Mechanisms}
+\vspace{-0.3em}
+
+Providing guarantees on incentive properties through type-based relational reasoning is particularly appealing for session types but is not the only possible approach.
+Another viable approach we plan to explore is based on temporal verification.
+It is natural to think about incentive properties as some formulae in a verification logic like ATL; this was indeed already proposed by~\citet{WooldridgeADH07}.
+In fact, ATL's expressive power turned out to be insufficient to express complex incentive properties and several follow up works have explored alternative approaches, e.g.~\cite{TadjouddineG07,TadjouddineGV08,Tadjouddine10,MaubertMMP21,Mittelmann22,MittelmannPB23,MittelmannMMP23}.
+An approach that has gained traction in recent years is the one based on strategy logic~\cite{ChatterjeeHP07} and its extensions~\cite{AminofKMMR19,BelardinelliJKM19,BerthonMMRV21}.
+A formula in this logic is interpreted over strategies, rather than on events.
+This possibility of quantifying over strategies allows expressing complex incentive properties.
+In particular, a probabilistic extension of strategy logic can be used to characterize complex probabilistic incentive properties, such as Bayesian Bayesian incentive compatibility and approximate Nash equilibrium~\cite{MittelmannMMP23}.
+Moreover, the fact that the model checking problem for this logic, and its variants, is decidable allows automated verification and synthesis of these properties~\cite{MittelmannMMP22,MittelmannMMP23}.
+
+While, as we discussed in Section~\ref{task:relational-types}, the session types approach has benefits which are different from the ones of verification logics and model checking, we expect that ideas can be adapted from these approaches to the session type-based reasoning. 
+Specifically, Section~\ref{task:prob-interval} already discusses how probabilistic session types can be enriched with modalities that permit reasoning about temporal aspects of probabilistic communication protocols.
+We expect that a similar approach can also be used to express probabilistic incentive properties as temporal properties of probabilistic processes.
+Moreover, we also expect that the probabilistic session types approach can be enriched with constructs to state and verify incentive properties expressed in terms of strategies.
+A potential way to achieve this is to use some form of dependent session types where the dependent product quantifies over strategies.
+We will explore this and other ideas to design a probabilistic session types system supporting reasoning about incentive properties akin the one based on probabilistic strategy logic.
+We will then validate this system on complex mechanisms and incentive properties from the mechanism design literature.
+
+
+\header{Task 6:}
+\textit{Design a modal type system which supports temporal verification of strategy-based incentive properties of mechanisms.}

@@ -1,0 +1,196 @@
+\vspace{-0.8em}
+\subsection{Thrust 1: Modalities for Probabilistic Temporal Reasoning}
+\label{subsec:queueing}
+\vspace{-0.3em}
+
+PSTs by design can only express intrinsic sources of randomness in a communication system, e.g., internal choices made by a randomized protocol.
+In practice, however, there also exist \textit{extrinsic sources of randomness}, particularly those that arise during communication in an
+unpredictable system.
+With this thrust, our goal is to build a session type system that models this extrinsic source of randomness, particularly regarding message
+timings.
+In real-world protocols, this timing is often probabilistic in nature due to \emph{(i)} external clients sending requests at unpredictable times, \emph{(ii)} network delays in a wired/wireless network, and \emph{(iii)} request processing times being probabilistic.
+
+In prior work~\cite{Das18ICFP}, we developed a \emph{temporal
+session type system} modeled on the \textit{next operator} $\NNext$
+to describe message timings.
+For instance, going back to the boolean stream from Section~\ref{sec:background},
+suppose we want to prescribe that the stream sends a boolean
+every $r$ time units.
+This type can be defined as:
+\begin{lstlisting}
+                    $\m{bools}[r] \triangleq 
+    \oplus\{ \mb{true} : \NNext^r \, \m{bools}[r]
+           ,\ \mb{false} : \NNext^r \, \m{bools}[r] \}$
+\end{lstlisting}
+We leverage our work on refinement session 
+types~\cite{Das20FSCD,dasRefinements2020,dasVerified2020}
+to index types with timing variables; in this case, 
+refinement $r$ denotes the \emph{rate} of the stream.
+Formally, the $\NNext^r$ operator denotes that there is a
+\emph{delay} of exactly $r$ time units after sending either the $\mb{true}$ or $\mb{false}$ message.
+
+In this proposal, we plan to use this type system as our foundation
+and generalize it to the setting of probabilistic protocols.
+To this end, we propose to incorporate \textbf{probabilistic time intervals} into the type system.
+We propose to build this type system in 3 progressive phases:
+the first phase introduces simple time intervals in which messages can
+arrive non-deterministically.
+Next, we introduce probability distributions to these intervals where
+the types describe, not only the time intervals, but also the 
+the probability distribution of message arrival over that interval.
+Finally, the third task combines the intrinsic and extrinsic sources of randomness by accounting for the servicing times for requests.
+
+\vspace{-0.6em}
+\subsubsection{A Type System for Time Intervals}
+\label{task:interval}
+\vspace{-0.3em}
+
+A limitation of the aforementioned temporal type system is its
+\emph{precision}.
+The type system dictates that messages \emph{must be exchanged at exact
+times}, a restriction that is not feasible in practice.
+In fact, message timings can be non-deterministic both due to intrinsic
+factors like branching within the sender, or extrinsic factors like
+delays in transmission.
+To handle this non-determinism, we propose to incorporate time intervals into the type system:
+\begin{lstlisting}
+            $\m{bools}[r_1, r_2] \triangleq \ichoice{\mb{true} : \NNext^{[r_1, r_2]} \,\m{bools}[r_1, r_2],\ \mb{false} : \NNext^{[r_1, r_2]} \,\m{bools}[r_1, r_2]}$
+\end{lstlisting}
+The type is indexed by two refinement variables (denoting real values) $r_1$ and $r_2$ used to denote the interval $[r_1, r_2]$.
+And the operator $\NNext^{[r_1, r_2]}$ describes that there is a delay of some time $t$ such that $r_1 \leq t \leq r_2$ between consecutive
+boolean messages.
+This simple extension helps us model both intrinsic and extrinsic sources
+of non-deterministic delays.
+Another advantage of this approach is that it can be used for simultaneous
+analysis of lower and upper bounds on the parallel complexity of
+processes.
+
+This added flexibility, however, complicates type checking which we
+demonstrate via an example.
+Consider two channels $c_1 : \NNext^{r_1} A_1$ and $c_2 : \NNext^{r_2} A_2$ where we receive a message from $c_1$ after waiting $r_1$
+time units.
+Since this \emph{advances time} in the receiver, we must \emph{update} the
+type of all other channels, including $c_2$.
+After this delay, the new type of $c_2$ would be $\NNext^{r_2-r_1} A_2$.
+However, this mechanism does not directly extend to the time interval
+setting.
+For two channels $c_1 : \NNext^{[r_1, r_1']} A_1$ and $c_2 : \NNext^{[r_2, r_2']} A_2$, if we receive a message from $c_1$, the new type of
+$c_2$ must be $\NNext^{[r_2 - t, r_2' - t]} A_2$ where $r_1 \leq t \leq r_1'$.
+However, introducing a new time variable at each message receive is not feasible, especially in the presence of recursive types and processes.
+Thus, building a composable type system with efficient type checking that tracks a global property such as time poses meta-theoretical challenges that we plan to overcome in this proposal.
+
+\header{Task 1:}
+\textit{Develop the metatheory of a time interval type system that tracks the non-determinism in message timings in a communication protocol.}
+
+\vspace{-0.6em}
+\subsubsection{A Type System for Probabilistic Time Intervals}
+\label{task:prob-interval}
+\vspace{-0.3em}
+
+The next phase of our development is to add support for \emph{probabilistic} time intervals.
+In reality, extrinsic sources of randomness such as network delays are not always fully non-deterministic, instead usually follow a probability distribution such as exponential or Gaussian.
+Similarly, requests from an external client typically arrive at times sampled from a Possion process distribution.
+In this task, we plan to generalize session type refinements such that
+they can express probabilistic intervals.
+For instance, we can use an existential type to define the exponential distribution:
+\begin{lstlisting}
+             $\m{bools}[\lambda] \triangleq \exists t. \left[\m{Pr}(t) = e^{-\lambda x}\right]\ichoice{\mb{true} : \NNext^{t} \,\m{bools}[\lambda],\ \mb{false} : \NNext^{t} \,\m{bools}[\lambda]}$
+\end{lstlisting}
+This type states that there exists a time value $t$ that is exponentially
+distributed in the interval $[0, \infty)$ such that there is a delay
+of $t$ time units between consecutive boolean messages on the channel.
+The refinement variable $\lambda$ indicates the distribution parameter.
+In fact, such a type can be generalized to allow dynamically evolving intervals
+\begin{lstlisting}
+            $\m{bools}[\lambda] \triangleq \exists t. \left[\m{Pr}(t) = e^{-\lambda x}\right]\ichoice{\mb{true} : \NNext^{t} \,\m{bools}[2\lambda],\ \mb{false} : \NNext^{t} \,\m{bools}[\lambda/2]}$
+\end{lstlisting}
+doubling the parameter on a $\mb{true}$ message, while halving it
+on a $\mb{false}$ message.
+Using existential types, we can also express sophisticated
+distributions that are internally a mixture of various standard
+distributions.
+
+The major technical challenge posed by this type system is dealing with \textbf{continuous probability distributions}.
+The distributions produced by simple, even deterministic, processes
+can be highly complex.
+As an example, consider a stream processor that receives two input
+stream of booleans and simply returns their sum on an output channel.
+The timing distribution of the output is essentially the maximum of
+the input distributions, which can be difficult to statically
+determine.
+And if the process has intrinsic sources of non-determinism such as
+branches or probabilistic flipping, then this reasoning becomes
+manually infeasible and error-prone.
+We propose to combine ideas from probabilistic temporal logics~\cite{Doder20Cham} along with session types to define such a type system.
+
+\header{Task 2:}
+\textit{Introduce probabilities in the logical layer of the type system to capture probability distributions over time intervals in a session-typed communication protocol.}
+
+\vspace{-0.6em}
+\subsubsection{Incorporating Servicing Times into the Type System}
+\label{task:quant-queueing}
+\vspace{-0.3em}
+
+In a practical system, not all processes have the same computational
+or communicational costs.
+These, in turn, depend on the intrinsic sources of non-determinism
+in the process such as branching.
+Fortunately, our prior work on PSTs already supports \emph{cost analysis}
+both in the presence of probabilistic and non-deterministic choices.
+In the former case, the expected cost is computed as the weighted sum
+of the costs in each branch.
+In the latter case, the expected cost is computed by taking the maximum
+of the costs in each branch.
+
+In our final task, we plan to combine the temporal type system with
+resource-aware types from our prior work to perform timing analysis
+that accounts for intrinsic computation costs of processes.
+A common application of such a scenario is \emph{map-reduce}.
+Consider a server receiving requests of varying sizes (where size is equivalent to computational cost) according to some probability distribution.
+And for each request, the server \emph{randomly} allocates a worker thread that would process the request and respond.
+The server collects such responses, reduces them and sends a response back to the client.
+This example introduces various sources of intrinsic and extrinsic probabilistic behaviour: inter-arrival times of requests, randomly chosen worker, and dynamically changing job sizes.
+Developing a type system to incorporate all these features would require combing the potential method from NomosPro~\cite{Das23POPL} with temporal modalities from this thrust.
+Intuitively, potential pays for the cost of processing a job while temporal modalities account for inter-arrival times.
+Finally, probabilistic refinements~\cite{Fu25PLDI} would deal with choosing the next available worker thread randomly.
+
+As part of our final task, we also plan to \textbf{implement this type system with support for automated type checking}.
+A major challenge in developing such an implementation is the backend solver.
+State-of-the-art SAT and SMT solvers have limited support for handling constraints that involve probabilities.
+To address this issue, we plan to explore the feasibility of Probabilistic SMT solvers and how they interact with the temporal constraints generated by the type checker.
+Three important pieces of related work that provide viable solver implementations are the SGDPLL(T) algorithm~\cite{DeSalvo16IJCAI}, PSMT~\cite{Jia23ASE}, and EasyCrypt~\cite{Barthe14FOSAD}.
+SGDPLL(T) can handle inference problems over probabilistic models defined via a logic theory.
+PSMT allows solving an SMT instance with variables conforming to a certain distribution.
+EasyCrypt provides a Probabilistic Relational Hoare logic to reason about relational probabilistic computations.
+We plan to evaluate the efficacy of these solvers, coupled with developing our own constraint generation and simplification algorithm on top.
+
+\header{Task 3:}
+\textit{Implement the type system with automated type checking support that combines temporal session types with the potential method to handle job sizes and service times in communication protocols.}
+
+\vspace{-0.8em}
+\paragraph{\textbf{Properties Guaranteed and Related Works}}
+The fundamental property guaranteed by type systems in this thrust
+is on timing of message exchanges.
+In concurrent computation, there are two essential measures of cost:
+\emph{work} and \emph{span}.
+The first measures the total cost of computation and communication, i.e.,
+the total number of operations performed by each process in the system.
+The latter accounts for the parallelism in the system, i.e., the cost
+where we assume that everything that can happen in parallel will happen
+in parallel.
+Our prior work on PSTs and PRSTs only handles the former notion of cost.
+In this thrust, our type system can be used to analyze the span of
+probabilistic concurrent computation, a measure that is central for
+quantitative property specification and verification.
+
+Although we are not aware of any works that analyze temporal
+properties of probabilistic processes, there are two closely
+related works that analyze timing of concurrent computation.
+First is work by~\citet{Gimenez16POPL} on space and time complexity analysis of \emph{interaction nets}, which is a parallel execution model
+for functional programs. While they do not provide a
+general source-level programming notation with a syntax-directed type system, they incorporate sharing and space bounds.
+Another related thread is the research on timed multiparty session types ~\cite{Bocchi14CONCUR}
+for modular verification of real-time choreographic interactions. Their system is based on explicit
+global timing interval constraints, capturing a new class of communicating timed automata, in
+contrast to our system based on binary session types in a general concurrent language. Their work is complemented by an expressive
+dynamic verification framework in real-time distributed systems~\cite{Neykova17FAC}.

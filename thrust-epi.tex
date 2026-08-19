@@ -1,0 +1,196 @@
+\vspace{-0.5em}
+\subsection{Thrust 1: Probabilistic Refinements for Epidemiology}
+\label{subsec:epidemiology}
+\vspace{-0.3em}
+
+The primary goal in this thrust is to enable \textbf{symbolic reasoning of communication protocols} with an application oriented towards \textbf{automated analysis of probabilistic models for infectious diseases}.
+We split this thrust into two theory-focused tasks that develop the metatheory for probabilistic refinements and add advanced features such as conditioning and dependencies.
+The other two tasks are focused on developing a prototype implementation, comparing with existing tools used by epidemiologists, and developing automated support for quantitative reasoning.
+
+\vspace{-0.6em}
+\subsubsection{Metatheory of Probabilistic Refinement Session Types}
+\label{task:prest}
+\vspace{-0.3em}
+
+Prior work on probabilistic session types~\cite{Das23POPL} is limited in its applicability to model real-world protocols because it can only express \textit{constant probability distributions}.
+In contrast, analysis of practical systems requires \emph{symbolic reasoning} about probabilities.
+As a first simple example, suppose we implement a debiasing process that converts an arbitrary biased boolean (from Figure~\ref{fig:img-basic}) to an unbiased boolean.
+\vspace{-0.4em}
+\begin{mathpar}
+  \mb{decl} \; \m{debias} : \forall p. \ichoice{\mb{true}^{p} : \m{bools},\ \mb{false}^{1-p} : \m{bools}} \vdash
+  \ichoice{\mb{true}^{0.5} : \m{bools},\ \mb{false}^{0.5} : \m{bools}}
+\vspace{-0.6em}
+\end{mathpar}
+but this is not supported by existing state-of-the-art probabilistic session type systems~\cite{dasProbabilistic2023,Bogdan19EPTCS,Inverso20CONCUR}.
+% Such symbolic probabilities are also common in randomized distributed protocols.
+% For instance, Itai and
+% Rodeh's randomized leader election~\cite{Itai90IC} protocol requires parties to choose a
+% number uniformly at random between $0$ and $K$, and the party that chooses the maximum
+% number is elected as the leader.
+
+\begin{figure}[t]
+\vspace{-0.5em}
+    \centering
+    \includegraphics[width=\linewidth]{img-epidemi.png}
+    \caption{(a) A simplified SEIR model and (b) corresponding topology of connected individuals.}
+    \vspace{-0.3em}
+    \label{fig:img-epidemi}
+    \vspace{-0.5em}
+\end{figure}
+
+Symbolic probabilistic types greatly benefit in modeling infectious diseases.
+Epidemiologists use graphical models like SIR~\cite{Kermack27SIR} and SEIR protocols~\cite{Li95SEIR} to represent disease transmission, which stand for:
+\begin{itemize}
+    \vspace{-0.4em}
+    \item \textbf{S (Susceptible)}: Individuals who are not infected but can become infected.
+
+    \vspace{-0.4em}
+    \item \textbf{E (Exposed)}: Individuals exposed to the virus but are not yet infectious (incubation period).
+
+    \vspace{-0.4em}
+    \item \textbf{I (Infected)}: Individuals who are currently infected and can transmit the disease.
+
+    \vspace{-0.4em}
+    \item \textbf{R (Recovered)}: Individuals who have recovered from the infection and are assumed to be immune.
+    \vspace{-0.4em}
+\end{itemize}
+which, we show, can be implemented as a communication protocol.
+
+Figure~\ref{fig:img-epidemi}(b) describes a graph describing connected individuals in a population.
+Each connection is achieved by a session-typed channel of type $\m{disease}$
+defined as
+\vspace{-0.3em}
+\begin{mathpar}
+  \m{disease} \triangleq \ichoice{\mb{infect} : \m{disease},\ \mb{not{-}infect} : \m{disease}}
+\vspace{-0.3em}
+\end{mathpar}
+Essentially, each individual is  in one of the SEIR categories (described by process name on the left) and the communication channels describe individual contact.
+The channel type prescribes that an individual can send messages $\mb{infect}$
+or $\mb{not{-}infect}$ on whether the contact spreads the infection or not.
+Figure~\ref{fig:img-epidemi}(a) describes the definition of a \textit{susceptible} process; it can branch on one of the two messages received from a contact. If it receives $\mb{infect}$, it flips with some probability to determine whether it becomes exposed or stays susceptible.
+On the other hand, if it receives the $\mb{not{-}infect}$ message, it simply transitions back to susceptible.
+Session types are adept at capturing these transitions between individual's diseased state.
+How a population is connected and how often individuals interact can then be implemented using different network topologies.
+In spirit, disease transmissions are quite similar to gossip protocols in computer networks.
+
+However, state-of-the-art type systems can only express constant probabilities, which is insufficient to model practical scenarios.
+In reality, the probability with which the $\mb{infect}$ message is transmitted on a $\m{disease}$ channel depends on a variety of factors: nature and length of exposure, medium of contact (physical, oral, airborne), etc.
+
+\vspace{-0.8em}
+\paragraph{Preliminary Results}
+To support symbolic reasoning, we have developed the metatheory of \emph{probabilistic refinement session types} that parameterizes session types with probabilities allowing programmers to verify probabilistic properties about concurrent message-passing programs.
+Prior work~\cite{dasRefinements2020,Das20FSCD,dasVerified2020,ZhouThesis,Zhou19Fluid,Griffith13LiqPi} has used refinements to express sizes and values of data structures but were never applied towards probabilistic reasoning.
+We generalize this notion of refinements to intrinsically model probabilities within the type:
+\begin{mathpar}
+    \m{bools}[p] \triangleq \ichoice{\mb{true}^{p} : \m{bools}[p],\ \mb{false}^{1-p} : \m{bools}[p]}
+\end{mathpar}
+This type describes a boolean stream where the probability of $\mb{true}$ is the \textit{symbolic value} $p$ at each step. Debias can then have the type $\m{bools}[p] \rightarrow \m{bools}[0.5]$.
+For epidemiology models, we can define type $\m{disease}$
+\begin{mathpar}
+  \m{disease}[p, q, r] \triangleq \ichoice{\mb{infect}^{f(p, q, r)} : \m{disease}[p, q, r],\ \mb{false}^{1-f(p, q, r)} : \m{disease}[p, q, r]}
+\end{mathpar}
+indexed with refinements $p, q, r$ that determine the probability of sending an $\mb{infect}$ message (as a function of $p, q, r$).
+Refinements capture the various factors of individual contact, making this technique modular.
+Also, as the models become more complex and the number of factors increase, they simply amount to increasing the number of indices of the type.
+
+We have also built a prototype implementation for the type system where the type checker relies on an SMT solver to solve the constraints and prove the correctness of programs.
+For evaluation, we plan to implement a range of epidemiology models along with randomized distributed protocols~\cite{herman1990, Itai90IC, lehmann1981, aspnes1990}.
+
+\header{Task 1:} \textit{Develop the metatheory of probabilistic refinement session types and use it for implementing SIR and SEIR Models for a variety of infectious diseases}
+
+
+\vspace{-0.6em}
+\subsubsection{Support for Dependent and Conditional Probabilities}
+\vspace{-0.3em}
+Probabilistic conditioning is an important feature crucial both for communication systems, but also, specifically epidemiology models.
+Network protocols like PRoPHET~\cite{Lindgren12RFC,Sok13HPCC} often make routing decisions on message delivery routes based on historical performance.
+Probabilistic metrics are also used to devise backoff strategies to reduce collision rates in packet delivery~\cite{Chen17WC}.
+In epidemiology also, the probability of contracting a disease is conditioned on a variety of individual factors including immune strength, duration since last infection, etc.
+For example, in the definition of \textit{susceptible} processin Figure~\ref{fig:img-epidemi}(a), we flip with a fixed probability $p$ to determine if the individual is exposed or not.
+A more realistic model would call a subroutine to compute the probability $p$ of being infected and if it exceeds a certain threshold $t$, only then would transition to \textit{exposed}.
+\begin{lstlisting}
+    p <- ProbabilityofInfection(immune_strength, duration);
+    if p > t  then  y <- exposed x  else  y <- susceptible x
+\end{lstlisting}
+Furthermore, the factors that are arguments to the subroutine themselves follow a probability distribution in a large population.
+
+Our type system so far is importantly a \textbf{refinement type system that does not allow conditioning/depending on probabilities}.
+It also does not allow \emph{probability distributions in the refinement layer}.
+We plan to address these limitations in our next task by \emph{(i)} allowing conditionals on probability variables, and \emph{(ii)} allowing probability distributions in the logical layer.
+These features would result in a \textit{dependently-typed system}, but still limited in the sense that it does not allow arbitrary types and computation at the metalevel.
+
+\header{Task 2:} \textit{Develop the theory of probabilistic conditioning and introduce probability distributions in the logical layer for proving functional correctness of dependent communication protocols}
+
+\vspace{-0.6em}
+\subsubsection{Implementation and Comparison with Epidemiology Tools}
+\label{task:eval}
+\vspace{-0.3em}
+
+To realize the potential our type and system and provide a tool to epidemiologists and protocol developers, we propose to build a prototype implementation of our core calculus.
+The first step in building a practical implementation is an \emph{efficient type checking algorithm}.
+In contrast to traditional languages, session types have a \emph{structural} type system meaning that two types are considered equal if they have the same structure, irrespective of their name.
+This is our main technical challenge since deciding type equality even in the presence of simple arithmetic refinements is shown to be undecidable~\cite{dasRefinements2020}.
+Adding probabilistic conditioning and introducing distributions in the logical layer would pose an additional level of complexity in type equality.
+We propose to address these challenges by relying on an SMT solver like z3~\cite{Moura08Z3} or cvc5~\cite{barbosaCvc52022} to solve the logical constraints.
+We also plan to support user-provided annotations to guide our equality algorithm and improve its overall efficiency.
+
+\vspace{-0.8em}
+\paragraph{Evaluation and Comparison}
+% To evaluate the feasibility of our type system, we plan to implement a wide range of \emph{(i)} randomized distributed protocols, and \emph{(ii)} mathematical models of disease transmission.
+% For the latter, we plan to build a library of models that are parameterized by transmission rate, recovery rate, population size, etc. to make it easier for epidemiologists to use.
+
+Epidemiologists often use libraries in Python (e.g., NumPy~\cite{Numpy}, Pandas~\cite{mckinney-proc-scipy-2010}) and R (e.g., EpiModel~\cite{EpiModel}) or graphical tools like NetLogo~\cite{Wilensky99} and Vensim~\cite{Vensim} to build simulation models that track disease transmission and build visualizations.
+Although these tools do not provide provable statistical guarantees, they are easier to use and faster to prototype.
+More powerful tools like AnyLogic~\cite{AnyLogic13} and Berkeley Madonna~\cite{Marcoline22Madonna} support expressing models as a series of ordinary differential equations (ODEs) over time which can then be solved to provide stronger guarantees.
+However, these tools generally do not support probabilistic modeling and users have to make simplifying assumptions about probabilistic quantities like transmission rate, etc.
+
+Our proposed research plans to unify these efforts with the goal of providing programmers with a \textbf{pay-as-you-go} tool. Concretely, (i) our expressive type system can be used to provide mathematical guarantees both for qualitative and quantitative properties, and (ii) our language will come equipped with an efficient interpreter which can be used to run large-scale simulations.
+Beginner users can run simulations using the interpreter without necessarily providing probability annotations.
+In that spirit, we plan to design the type system to support \textbf{both probabilistic and non-deterministic choice types} where non-deterministic choices can be used as a recourse for probabilistic processes.
+As an example, type $\m{bools}$ from Figure~\ref{fig:img-basic} is a valid non-deterministic type for the probabilistic processes from Section~\ref{sec:background}.
+More advanced users can replace \emph{some} choice types with probabilistic variants and use the type system to verify symbolic probabilistic properties.
+
+Our evaluation will therefore cover 3 main dimensions: \textbf{usability}, \textbf{expressivity}, and \textbf{efficiency}.
+For the first dimension, we plan to compare with simulation tools introduced earlier.
+We will evaluate metrics such as lines of code, number of process definitions, size of the execution traces obtained, and how many traces are needed for a precise visualization of the probability distribution.
+For the other two dimensions, we propose to compare with ODE tools.
+We will evaluate metrics such as the number and size of user-provided type annotations, time taken by the type checker, and the percentage of models that cannot be expressed in our type system.
+
+\header{Task 3:} \textit{Implement the core calculus of probabilistic refinements and compare its usability, expressivity, and efficiency with existing state-of-the-art epidemiology tools}
+
+\vspace{-0.6em}
+\subsubsection{Support for Automated Quantitative Analysis}
+\label{task:quant-epi}
+\vspace{-0.3em}
+
+In epidemiology, quantitative reasoning is central to designing healthcare policies ranging from quarantining times and maximum size of gatherings to the expected time a disease would take to spread through the entire population.
+% More generally for communication-based systems, quantitative reasoning can help derive symbolic bounds on the expected cost of randomized distributed protocols.
+% With concurrent systems, there are two important quantities to measure: \emph{work} and \emph{span}.
+% Work refers to the total number of operations executed, counted across all processes without taking any parallelism into account.
+% Span refers to the total time taken for the computation assuming maximal parallelism, i.e., everything that can happen in parallel will happen in parallel.
+% With these two quantities, the total cost on $p$ processors can be computed using Brent's theorem~\cite{Brent74JACM}.
+% This task primarily focuses on work bounds whereas time bounds in the focus of Thrust 2.
+% In prior work, we have extended the session type system with resource-aware types for automated worst-case work analysis~\cite{Das18LICS,Das20FSCD}.
+% We have also extended this type system for probabilistic session types~\cite{Das23POPL} but it only supports constant probabilities.
+% To automate cost inference, we relied on off-the-shelf LP (Linear Programming) solvers.
+To measure cost, we introduce an abstract notion of \emph{potential}, akin to Tarjan's amortization technique~\cite{Tarjan85}.
+The key idea is that \emph{processes store potential and messages carry potential}.
+Importantly, every computational step has a cost in potential that depends on the \emph{cost model}, i.e., resource we are interested in counting.
+If the cost of each step is 1, then on every computational step, the potential counter goes down by 1 and the cost counter goes up by 1.
+This way, the sum of potential and cost always remains an invariant, and the initial potential serves as an upper bound on the total computation cost.
+The type system automatically computes the initial potential by reducing potential inference to linear constraints that are solved using an LP solver.
+A unique advantage of the potential method is that the analysis is \emph{parametric in the cost model}.
+This means that we can count a wide variety of resources in epidemiology models by appropriately adjusting the cost model.
+Remarkably, this technique also works for probabilistic processes, by assigning each probabilistic branch a different potential and then taking a probability-weighted sum of the cost of each branch.
+For example, the expected cost of `\lstinline{flip p (H => P | T => Q)}' is $p \cdot C_P + (1-p) \cdot C_Q$ where $C_P$ and $C_Q$ are the expected costs of $P$ and $Q$ respectively.
+However, this poses a unique challenge when we introduce symbolic probabilities.
+The constraint above becomes naturally non-linear since both $p$ and $C_P$ are variable, rendering LP solvers insufficient.
+
+We plan to address this problem by building our own representation for these constraints and a simplification tool that can discharge simple constraints without relying on a solver.
+For instance, the type checker often generates constraints like $p \cdot q + (1-p) \cdot q = q$, which even though non-linear, can be discharged easily.
+The constraints that cannot be discharged directly would be shipped to an SMT solver like z3~\cite{Moura08Z3} or cvc5~\cite{barbosaCvc52022} which supports handling non-linear constraints.
+The solver will then try to find a satisfying assignment that minimizes the initial potential, thus providing precise upper cost bounds.
+
+\header{Task 4:}
+\textit{Enhance the probabilistic type system with resource-aware types for automated amortized expected cost analysis of communication protocols.}
+
