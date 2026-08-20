@@ -36,6 +36,17 @@
 \usepackage{wrapfig}
 \usepackage{relsize}
 
+\definecolor{dkgreen}{rgb}{0,0.4,0}
+\definecolor{ltblue}{rgb}{0,0.4,0.4}
+\definecolor{dkblue}{rgb}{0,0,0.6}
+\definecolor{dkviolet}{rgb}{0.3,0,0.5}
+
+%% Colored keywords for math-mode code listings
+\newcommand{\dkw}[1]{\textcolor{dkblue}{\mathsf{#1}}}
+\newcommand{\vkw}[1]{\textcolor{dkviolet}{\mathsf{#1}}}
+\newcommand{\lkw}[1]{\textcolor{ltblue}{\mathsf{#1}}}
+\newcommand{\lno}[1]{\textcolor{gray}{#1}}
+
 \lstset{
   basicstyle=\ttfamily\small,
   columns=fullflexible,
@@ -43,7 +54,15 @@
   aboveskip=2pt,
   belowskip=2pt,
   mathescape,
-  keywords={decl,proc,close,flip,wait,case,pcase,work,get,pay,H,T,if,then,else},
+  identifierstyle={\ttfamily\color{black}},
+  keywordstyle=[1]{\ttfamily\color{dkblue}\bfseries},
+  keywordstyle=[2]{\ttfamily\color{dkviolet}\bfseries},
+  keywordstyle=[3]{\ttfamily\color{ltblue}\bfseries},
+  stringstyle=\ttfamily,
+  commentstyle={\ttfamily\color{dkgreen}},
+  keywords=[1]{decl,proc},
+  keywords=[2]{case,pcase,flip,if,then,else},
+  keywords=[3]{close,wait,work,get,pay,H,T},
   literate={|-}{$\mathlarger{\mathlarger{\vdash}}$}{3} {<-}{$\leftarrow$}{3} {=>}{$\Rightarrow$}{3} {<->}{$\leftrightarrow$}{3} {|\{*\}-}{$\mathlarger{\mathlarger{\vdash^*}}$}{3}
 }
 

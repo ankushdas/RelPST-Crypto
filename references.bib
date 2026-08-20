@@ -2541,3 +2541,69 @@ author = {Jason D. Hartline}
 }
 
 @article{Anthes10, author = {Anthes, Gary}, title = {Mechanism design meets computer science}, year = {2010}, issue_date = {August 2010}, publisher = {Association for Computing Machinery}, address = {New York, NY, USA}, volume = {53}, number = {8}, issn = {0001-0782}, zurl = {https://doi.org/10.1145/1787234.1787240}, doi = {10.1145/1787234.1787240}, abstract = {A field emerging from economics is teaming up with computer science to improve auctions, supply chains, and communication protocols.}, journal = {Commun. ACM}, month = aug, pages = {11–13}, numpages = {3} }
+
+@INPROCEEDINGS{BhargavanCDFL09,
+  author={Bhargavan, Karthikeyan and Corin, Ricardo and Deniélou, Pierre-Malo and Fournet, Cédric and Leifer, James J.},
+  booktitle={2009 22nd IEEE Computer Security Foundations Symposium}, 
+  title={Cryptographic Protocol Synthesis and Verification for Multiparty Sessions}, 
+  year={2009},
+  volume={},
+  number={},
+  pages={124-140},
+  keywords={Cryptographic protocols;Cryptography;Programming profession;Web services;Access protocols;Protection;Libraries;Computer security;Data security;Payloads;multiparty sessions;cryptography;ML;type systems},
+  doi={10.1109/CSF.2009.26}}
+
+
+@inproceedings{BhargavanFG10,
+author = {Bhargavan, Karthikeyan and Fournet, C{\'e}dric and Gordon, Andrew D.},
+title = {Modular verification of security protocol code by typing},
+year = {2010},
+isbn = {9781605584799},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/1706299.1706350},
+doi = {10.1145/1706299.1706350},
+abstract = {We propose a method for verifying the security of protocol implementations. Our method is based on declaring and enforcing invariants on the usage of cryptography. We develop cryptographic libraries that embed a logic model of their cryptographic structures and that specify preconditions and postconditions on their functions so as to maintain their invariants. We present a theory to justify the soundness of modular code verification via our method.We implement the method for protocols coded in F# and verified using F7, our SMT-based typechecker for refinement types, that is, types carrying formulas to record invariants. As illustrated by a series of programming examples, our method can flexibly deal with a range of different cryptographic constructions and protocols.We evaluate the method on a series of larger case studies of protocol code, previously checked using whole-program analyses based on ProVerif, a leading verifier for cryptographic protocols. Our results indicate that compositional verification by typechecking with refinement types is more scalable than the best domain-specific analysis currently available for cryptographic code.},
+booktitle = {Proceedings of the 37th Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages},
+pages = {445–456},
+numpages = {12},
+keywords = {f7, refinement type},
+location = {Madrid, Spain},
+series = {POPL '10}
+}
+
+@article{CapecchiCD16,
+  TITLE = {{Information Flow Safety in Multiparty Sessions}},
+  AUTHOR = {Capecchi, Sara and Castellani, Ilaria and Dezani-Ciancaglini, Mariangiola},
+  URL = {https://inria.hal.science/hal-01237236},
+  JOURNAL = {{Mathematical Structures in Computer Science}},
+  PUBLISHER = {{Cambridge University Press (CUP)}},
+  SERIES = {Special Issue: EXPRESS'11},
+  VOLUME = {26},
+  NUMBER = {8},
+  PAGES = {1352-1394},
+  YEAR = {2016},
+  MONTH = Dec,
+  DOI = {10.1017/S0960129514000619},
+  KEYWORDS = {monitored semantics ; safety ; session types ; secure information flow ; concurrency ; session calculi},
+  PDF = {https://inria.hal.science/hal-01237236v1/file/ifsms-mscs.pdf},
+  HAL_ID = {hal-01237236},
+  HAL_VERSION = {v1},
+}
+
+@inproceedings{CapecchiCDR10,
+author = {Capecchi, Sara and Castellani, Ilaria and Dezani-Ciancaglini, Mariangiola and Rezk, Tamara},
+title = {Session types for access and information flow control},
+year = {2010},
+isbn = {3642153747},
+publisher = {Springer-Verlag},
+address = {Berlin, Heidelberg},
+abstract = {We consider a calculus for multiparty sessions with delegation, enriched with security levels for session participants and data. We propose a type system that guarantees both session safety and a form of access control. Moreover, this type system ensures secure information flow, including controlled forms of declassification. In particular, the type system prevents leaks that could result from an unrestricted use of the control constructs of the calculus, such as session opening, selection, branching and delegation. We illustrate the use of our type system with a number of examples, which reveal an interesting interplay between the constraints used in security type systems and those used in session types to ensure properties like communication safety and session fidelity.},
+booktitle = {Proceedings of the 21st International Conference on Concurrency Theory},
+pages = {237–252},
+numpages = {16},
+keywords = {session types, secure information flow, concurrency, communication-centred computing, access control},
+location = {Paris, France},
+series = {CONCUR'10}
+}
+
